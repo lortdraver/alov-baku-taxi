@@ -1,0 +1,50 @@
+ 
+const buildNet=C=>{
+const {T,S,R,cam,city,me,hero,car,own,AU,vmat,PAINT,LIFE,snd,mem,$,touch,toast,isFoot,loadPerson,col,carId,paintId,moveTo}=C,H=city.H,wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)),cl=(x,a,b)=>Math.min(b,Math.max(a,x));
+const PH=[['Salam!','Привет!'],['Gəl bura!','Иди сюда!'],['Gedək Bulvara!','Поехали на Бульвар!'],['Ay sağ ol!','Спасибо!'],['Kim tez çatar?','Кто быстрее доедет?'],['Gözlə məni!','Подожди меня!'],['Çay içək?','Пойдём чай пить?'],['Əla!','Класс!']];
+const CARS=['alov',...Object.keys(AU).filter(k=>GARAGE.some(q=>q.id===k))],SKN=Object.keys(LIFE.SK),P=new Map(),near=[];
+const LINK=location.origin+'/';let room=null,rm=null,code='',on=false,sendT=0,ph=[0,0],horn=0,busy=false;
+const nick=s=>String(s||'').replace(/[^\p{L}\p{N} _.-]/gu,'').trim().slice(0,14);
+const box=document.createElement('div');box.id='tags';$('hud').appendChild(box);
+const stat=t=>{$('nstat').textContent=t};
+const mkCar=(id,p)=>{const g=new T.Group();if(id==='alov'){const m2=new Map();for(const c of own){if(c.userData.beam)continue;const q=c.clone(true);q.visible=true;q.traverse(o=>{if(o.material===C.paint){let m=m2.get(o.material);if(!m){m=o.material.clone();m.color.set(PAINT[p][0]).convertSRGBToLinear();m.metalness=PAINT[p][1];m2.set(o.material,m)}o.material=m}});g.add(q)}g.own=[...m2.values()]}
+ else{const a=AU[id],I=new T.Matrix4(),one=(q,c)=>{const m=new T.InstancedMesh(q,vmat,1);m.setMatrixAt(0,I);m.setColorAt(0,c);m.castShadow=true;m.frustumCulled=false;return m};g.add(one(touch?a.l:a.b,col(PAINT[p][0])));g.wh=a.wheels.map(([x,y,z,f])=>{const h=new T.Group(),m=one(touch?a.v:a.w,new T.Color(1,1,1));h.position.set(x,y,z);h.rotation.y=f<0?Math.PI:0;h.add(m);g.add(h);return[m,f,h]});g.r=a.r}
+ S.add(g);return g};
+const drop=q=>{for(const g of [q.car,q.man]){if(!g)continue;S.remove(g);g.traverse(o=>{if(o.isInstancedMesh)o.dispose()});g.own&&g.own.forEach(m=>m.dispose())}q.tag.remove();P.delete(q.id)};
+const num=(v,a,b)=>typeof v==='number'&&isFinite(v)?cl(v,a,b):null,B=city.bounds;
+ 
+const read=(id,d)=>{const s=d&&d.s;if(!Array.isArray(s))return;const x=num(s[0],B[0],B[1]),z=num(s[1],B[2],B[3]),h=num(s[2],-20,20),v=num(s[3],-90,90);if(x===null||z===null||h===null||v===null)return;
+ let q=P.get(id);if(!q){if(P.size>=11)return;const tag=document.createElement('div');tag.className='tag';box.appendChild(tag);q={id,x,z,h,v:0,tx:x,tz:z,th:h,tv:v,ph:0,tag,look:'',seen:0,f:0,ps:null,hs:null,t:0,k:0,push:0,s:{},r:true};P.set(id,q);toast((nick(d.n)||'Друг')+' в игре')}
+ q.t=0;q.tx=x;q.tz=z;q.th=h;q.tv=v;q.st=num(s[4],-1,1)||0;q.f=s[5]?1:0;q.y=num(s[6],-60,400);q.m=s[7]?1:0;
+ q.cx=num(s[8],B[0],B[1]);q.cz=num(s[9],B[2],B[3]);q.ch=num(s[10],-20,20);
+ const n=nick(d.n)||'Друг';if(q.n!==n){q.n=n;q.tag.textContent=n}
+ const c=CARS.includes(d.c)?d.c:'qu',p=num(d.p,0,PAINT.length-1),k=c+(p===null?0:Math.round(p));if(q.ck!==k){q.ck=k;if(q.car){S.remove(q.car);q.car.own&&q.car.own.forEach(m=>m.dispose())}q.car=mkCar(c,p===null?0:Math.round(p));q.id2=c}
+ const w=SKN.includes(d.w)?d.w:'hero';if(q.w!==w){q.w=w;loadPerson(LIFE.SK[w][1]).then(j=>{if(q.w!==w||!P.has(id))return;const a=city.PPL.actor(j);if(q.man)S.remove(q.man);q.man=a;a.visible=false;S.add(a)}).catch(()=>{})}
+ const g=Math.round(num(d.g,0,21)||0);if(q.g!==g&&q.man&&!(q.gw>0)){q.g=g;const m=q.man;if(g<5)m.gesture(-1);else if(g<11||m.more)m.gesture(g,90);else{q.gw=1;C.loadE(LIFE.SK[w][1]).then(j=>{m.learn(j);q.gw=0;q.g=-1}).catch(()=>{q.gw=0})}}const a=Array.isArray(d.q)?d.q:null;if(a){if(q.ps!==null&&q.ps!==a[1]&&PH[a[0]]){LIFE.say(q,PH[a[0]],4,2.75);if(q.man&&q.f)q.man.gesture(5)}q.ps=a[1]}if(q.hs!==null&&q.hs!==d.k&&typeof d.k==='number')snd.hit('horn2',q.x,q.z,1);q.hs=typeof d.k==='number'?d.k:0};
+const send=()=>{if(!rm)return;const f=isFoot(),r=(v,k)=>Math.round(v*k)/k,sp=me.vx*Math.cos(me.h)-me.vz*Math.sin(me.h);
+ const s=f?[r(hero.px,100),r(hero.pz,100),r(wrap(hero.h),1000),r(hero.v,100),0,1,r(hero.gy===undefined?H(hero.px,hero.pz):hero.gy,100),LIFE.seat?1:0]:[r(me.x,100),r(me.z,100),r(wrap(me.h),1000),r(sp,100),r(me.steer,100),0,0,0];s.push(r(me.x,10),r(me.z,10),r(wrap(me.h),100));
+ rm.presence({on:1,r:code,a:REG,n:nick(mem.get('nick'))||'Друг',c:carId(),p:paintId(),w:LIFE.skin,s,q:ph,k:horn,g:f&&hero.emo||0}).catch(()=>{})};
+ 
+let use=null,offs=[];const conn=()=>use||(use=(async()=>{const w=window.claude;if(!w||!w.use)throw{code:'no_claude'};const r=await Promise.race([w.use('room'),new Promise(k=>setTimeout(()=>k(0),40000))]);if(!r)throw{code:r===0?'timeout':'not_granted'};room=r;return r})().catch(e=>{use=null;throw e}));
+const live=r=>new Promise((ok,no)=>{if(r.connected())return ok();let u=null,d=0;const fin=(f,v)=>{if(d)return;d=1;clearTimeout(t);setTimeout(()=>u&&u(),0);f(v)},t=setTimeout(()=>fin(no,{code:'timeout'}),20000);u=r.onConnection(c=>{if(c)fin(ok)},e=>fin(no,e||{code:'not_granted'}))});
+const WHY={no_claude:'Онлайн работает только в игре, открытой на claude.ai или в приложении Claude.',not_granted:'Claude не пустил в онлайн. Войди в свой аккаунт Claude. Если игра не твоя, попроси владельца пригласить тебя по почте через «Поделиться».',timeout:'Claude не ответил. Проверь интернет, войди в аккаунт Claude и нажми ещё раз.'};WHY.timeout=WHY.not_granted=WHY.no_claude='Сервер игры не ответил. Проверь интернет и нажми ещё раз.';WHY.not_permitted=WHY.revoked=WHY.not_granted;
+const show=()=>{$('njoin').disabled=busy;$('njoin').textContent=busy?'Подключаюсь…':on?'Ты онлайн':'Играть онлайн';$('njoin').hidden=on;$('nout').hidden=!on;$('bfr').hidden=busy;$('bfr').textContent=on?'Друзья':'Онлайн'};
+const tag=()=>$('ncode').value.toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,12);
+const join=async()=>{if(busy||on)return;let n=nick($('nnick').value);if(!n){n='Qonaq '+(10+Math.floor(Math.random()*90));$('nnick').value=n}mem.set('nick',n);code=tag();mem.set('room',code);busy=true;show();stat('Подключаюсь…');let ok=false;
+ try{const r=await conn();await live(r);rm=r;on=true;ok=true;
+  offs=[r.onPeers(ch=>{for(const p of ch.left){const q=P.get(p.peer);if(q){toast(q.n+' вышел');drop(q)}}for(const p of ch.peers){if(p.sameTab||p.kind!=='viewer')continue;const d=p.presence||{};if(d.on===1&&(d.r||'')===code&&(d.a||'')===REG)read(p.peer,d);else{const q=P.get(p.peer);if(q)drop(q)}}count()},e=>{out(WHY[e&&e.code]||'Связь прервалась. Нажми «Играть онлайн» ещё раз.')})];send();count();toast('Ты онлайн')
+ }catch(e){const c=e&&e.code||'error';rm=null;on=false;stat((WHY[c]||'Не получилось подключиться. Попробуй ещё раз.')+' ['+c+']');if(isPlay())toast(WHY[c]||'Не получилось подключиться. Попробуй ещё раз.')}
+ busy=false;show();return ok};
+const isPlay=()=>!$('hud').hidden;
+const out=async t=>{const r=rm;rm=null;on=false;for(const f of offs)f();offs=[];for(const q of [...P.values()])drop(q);show();stat(typeof t==='string'?t:'Ты играешь один.');if(r)try{await r.presence({on:null,s:null})}catch(e){}};
+const count=()=>{if(on)stat((code?'Своя компания «'+code+'». ':'Общий город. ')+(P.size?'С тобой: '+[...P.values()].map(q=>q.n).join(', '):'Пока никого. Пусть друг тоже нажмёт «Играть онлайн».'))};
+const panel=()=>{const l=[...P.values()],o=PH.map(([a,b],i)=>[b,()=>{ph=[i,ph[1]+1];send();LIFE.say(isFoot()?hero:me,PH[i],3.5,isFoot()?1.95:2);if(isFoot())hero.gesture(5)}]);for(const q of l.slice(0,6))o.push(['К другу: '+q.n,()=>moveTo(q.x,q.z)]);LIFE.open({who:'Друзья',az:l.length?l.map(q=>q.n).join(', '):'Пока никого',ru:'Что сказать?',at:null,any:1,life:40,opts:[...o,['Выйти из онлайна',()=>out()],['Закрыть',()=>{}]]})};
+const v3=new T.Vector3(),E2=new T.Euler(0,0,0,'YZX');
+const tick=dt=>{if(!on)return;sendT-=dt;if(sendT<=0){sendT=1/12;send()}near.length=0;
+ for(const q of P.values()){q.t+=dt;const lead=Math.min(q.t,.5),px=q.tx+Math.cos(q.th)*q.tv*lead,pz=q.tz-Math.sin(q.th)*q.tv*lead,far=Math.hypot(px-q.x,pz-q.z)>25,k=far?1:Math.min(1,dt*9);const ox=q.x,oz=q.z;q.x+=(px-q.x)*k;q.z+=(pz-q.z)*k;q.h+=wrap(q.th-q.h)*(far?1:Math.min(1,dt*10));q.v+=(q.tv-q.v)*Math.min(1,dt*8);
+  const cx=q.f?q.cx:q.x,cz=q.f?q.cz:q.z,ch=q.f?q.ch:q.h;
+  if(q.car){q.car.visible=cx!==null&&Math.hypot(cx-cam.position.x,cz-cam.position.z)<700;if(q.car.visible){const a=Math.cos(ch)*1.4,b=-Math.sin(ch)*1.4,f=H(cx+a,cz+b),r=H(cx-a,cz-b);q.car.position.set(cx,(f+r)/2+.12,cz);E2.set(0,ch,Math.atan2(f-r,2.8));q.car.quaternion.setFromEuler(E2);if(q.car.wh){if(!q.f)q.ph+=q.v*dt/q.car.r;for(const [m,fl,h] of q.car.wh){m.rotation.z=-q.ph*fl;if(h.position.x>0)h.rotation.y=(fl<0?Math.PI:0)+(q.f?0:q.st*.42)}}near.push({x:cx,z:cz,h:ch,k:0,v:0,push:0,s:1})}}
+  if(q.man){q.man.visible=!!q.f&&Math.hypot(q.x-cam.position.x,q.z-cam.position.z)<260;if(q.man.visible){q.man.position.set(q.x,q.y===null?H(q.x,q.z):q.y,q.z);q.man.rotation.y=q.h;q.m?q.man.sit(dt,.3):q.man.play(Math.max(0,q.v),dt)}}
+  v3.set(q.x,(q.f&&q.y!==null?q.y:H(q.x,q.z))+2.15,q.z);const d=v3.distanceTo(cam.position);v3.project(cam);const ok=v3.z<1&&Math.abs(v3.x)<1&&Math.abs(v3.y)<1.1&&d<600;q.tag.hidden=!ok;if(ok){q.tag.style.transform=`translate(-50%,-100%) translate(${((v3.x+1)/2*VIEW.w).toFixed(1)}px,${((1-v3.y)/2*VIEW.h).toFixed(1)}px) scale(${cl(14/d,.75,1).toFixed(2)})`;const s=d>60?q.n+' · '+Math.round(d/10)*10+' м':q.n;if(q.tag.textContent!==s)q.tag.textContent=s}}};
+$('nnick').value=mem.get('nick')||'';{const k=new URLSearchParams(location.search).get('k');$('ncode').value=(k||mem.get('room')||'').replace(/[^a-z0-9]/gi,'').slice(0,12)};$('njoin').onclick=async()=>{if(await join()&&!isPlay())($('resume').hidden?$('free'):$('resume')).click()};$('nout').onclick=()=>out();$('bfr').onclick=()=>on?panel():join();show(); conn().then(r=>{if(!on&&!busy&&r.connected())stat('Онлайн готов. Нажми кнопку, и ты в общем городе.')}).catch(()=>{});$('ncopy').onclick=async()=>{const t='Играем в Alov Baku Taxi! Открой ссылку и нажми «Играть онлайн»: '+LINK+(tag()?'?k='+tag():'');try{await navigator.clipboard.writeText(t);$('ncopy').textContent='Скопировано'}catch(e){$('nlink').hidden=false;$('nlink').value=t;$('nlink').select()}setTimeout(()=>{$('ncopy').textContent='Скопировать приглашение'},2500)};
+return{tick,read,P,near,join,out,panel,toot:()=>{horn++;if(on)send()},get on(){return on}}};
