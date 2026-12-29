@@ -75,6 +75,7 @@ const pm=city.poolM.clone();pm.opacity=.34;inst(city.poolG,pm,L.lamp.map(p=>[p[0
  
 const NT=PPL.types.length,put=(l,mode,per)=>{const by=[...Array(per)].map(()=>[]);l.forEach((p,i)=>by[i%per].push(p));by.forEach((q,i)=>{const t=PPL.types[(i*5+mode*3)%NT];inst(t.g,t.mat[mode],q,{pm:mode,pk:(i*5+mode*3)%NT,dep:t.dep[mode],d:touch?75:130,mv:1})})};
 const sitP=L.table.map(p=>{const c=Math.cos(p[6]),s=Math.sin(p[6]);return[p[8][0]+p[4]*c+p[5]*s,p[8][1]-p[4]*s+p[5]*c,p[6]+p[7]]});
+{/* no crowds: eight in one place at the most, nobody closer than a metre */const all=[],few=l=>{const o=l.filter(p=>{let n=0;for(const q of all){const d=Math.hypot(q[0]-p[0],q[1]-p[1]);if(d<.98)return false;if(d<5)n++}if(n>=8)return false;all.push(p);return true});l.length=0;l.push(...o)};for(const l of [sitP,L.stand,L.talk,L.phone,L.w1])few(l)}
 if(PPL.types[0]){put(L.w1,1,touch?6:Math.min(NT,10));put(L.talk,4,touch?3:6);put(L.phone,5,touch?2:4);put(L.stand,2,touch?1:3);put(sitP,3,touch?2:5)}
 const D=new T.Vector3();let t0=0;const tick=(dt,x,z,night)=>{t0-=dt;if(t0>0)return;t0=.1;if(!cam)return;cam.getWorldDirection(D);const cx=cam.position.x,cz=cam.position.z,on=x>-1330&&x<-120&&z>960&&z<1760;G.visible=on||Math.hypot(x+700,z-1290)<900;if(!G.visible)return;lines.visible=x>-1200&&x<-200;for(const g of groups)g.e.visible=(!g.night||night)&&Math.hypot(g.x-x,g.z-z)<g.d+50&&(g.x-cx)*D.x+(g.z-cz)*D.z>-58};
 return{tick,G,men,L,lamps:L.lamp,stars:L.star}};

@@ -574,6 +574,24 @@ Claude не ответил. Проверь интернет, войди в ак�
 * вышел|* çıxdı|* left
 Придумай код из латинских букв или цифр, например baku7, и скажи его друзьям.|Latın hərfləri və ya rəqəmlərdən kod fikirləş, məsələn baku7, və dostlarına de.|Make up a code of Latin letters or digits, such as baku7, and tell your friends.
 Подключаюсь…|Qoşuluram…|Connecting…
+Связь прервалась. Подключаюсь снова…|Əlaqə kəsildi. Yenidən qoşuluram…|Connection lost. Reconnecting…
+Угнать автобус|Avtobusu qaçır|Steal the bus
+Сесть в автобус|Avtobusa min|Get in the bus
+Автобус твой, пока не поймают|Avtobus sənindir, tutulana qədər|The bus is yours until they catch you
+Ты за рулём автобуса|Avtobusun sükanındasan|You are driving a bus
+Ты за рулём|Sükandasan|You are driving
+Дёргаю дверь…|Qapını dartıram…|Trying the door…
+Эту машину уже взяли|Bu maşını artıq götürüblər|Somebody has taken this car
+В машине нет мест|Maşında yer yoxdur|No free seats in the car
+Машина уже далеко|Maşın artıq uzaqdadır|The car is too far now
+Поездка закончилась|Səfər bitdi|The ride is over
+Ты вышел|Düşdün|You got out
+Попроси остановиться|Xahiş et, saxlasın|Ask the driver to stop
+Сесть к *|Yanına min: *|Ride with *
+Ты едешь с *|Yol yoldaşın: *|Riding with *
+Связь вернулась|Əlaqə bərpa olundu|Back online
+Сервер заполнен. Попробуй ещё раз через пару минут.|Server doludur. Bir neçə dəqiqədən sonra yenidən yoxla.|The server is full. Try again in a couple of minutes.
+Сервер заполнен. Попробуй ещё раз через пару минут. [*]|Server doludur. Bir neçə dəqiqədən sonra yenidən yoxla. [*]|The server is full. Try again in a couple of minutes. [*]
 Связь прервалась. Нажми «Войти» ещё раз.|Əlaqə kəsildi. «Daxil ol» düyməsini yenə bas.|Connection lost. Press “Join” again.
 Здесь соединиться нельзя. Нужно войти в Claude, а владелец игры должен пригласить тебя по почте через «Поделиться». По открытой ссылке доступна только одиночная игра.|Burada qoşulmaq olmur. Claude hesabına daxil olmalısan, oyunun sahibi isə səni «Paylaş» ilə e-poçtla dəvət etməlidir. Açıq keçiddə yalnız tək oynamaq olur.|You can't connect here. Sign in to Claude, and the owner must invite you by email through “Share”. The open link is single-player only.
 Не получилось подключиться. Попробуй ещё раз.|Qoşulmaq alınmadı. Yenə yoxla.|Could not connect. Try again.

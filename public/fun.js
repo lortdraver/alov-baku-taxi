@@ -1,5 +1,5 @@
  
-const buildFun=C=>{const {T,S,city,hero,me,folk,LIFE,EMO,snd,toast,touch,isFoot,busy,mets}=C,{H,PPL}=city,vm=C.vm,R=Math.random,pick=l=>l[Math.floor(R()*l.length)],NP=PPL.types.length,I=new T.Matrix4(),W1=new T.Color(1,1,1),lin=c=>new T.Color(c).convertSRGBToLinear();
+const buildFun=C=>{const {T,S,city,hero,me,folk,LIFE,EMO,snd,toast,touch,isFoot,busy,mets}=C,{H,PPL}=city,vm=C.vm;let R=Math.random;const pick=l=>l[Math.floor(R()*l.length)],NP=PPL.types.length,I=new T.Matrix4(),W1=new T.Color(1,1,1),lin=c=>new T.Color(c).convertSRGBToLinear();
 const G=l=>{ const P=[],N=[],K=[],X=[];let o=0;for(const [g0,c,x,y,z] of l){const g=g0.index?g0.toNonIndexed():g0,p=g.attributes.position,n=g.attributes.normal,q=lin(c);for(let i=0;i<p.count;i++){P.push(p.getX(i)+x,p.getY(i)+y,p.getZ(i)+z);N.push(n.getX(i),n.getY(i),n.getZ(i));K.push(q.r,q.g,q.b)}o+=p.count}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('color',new T.Float32BufferAttribute(K,3));return g};
 const bx=(a,b,c)=>new T.BoxGeometry(a,b,c),cy=(a,b,h,n=14)=>new T.CylinderGeometry(a,b,h,n),sp=(r,n=12)=>new T.SphereGeometry(r,n,Math.ceil(n*.7)),mat=new T.MeshPhongMaterial({vertexColors:true,shininess:18,specular:0x222222}),shiny=new T.MeshPhongMaterial({vertexColors:true,shininess:90,specular:0xaaaaaa});
 const mesh=(g,m=mat)=>{const o=new T.Mesh(g,m);o.castShadow=o.receiveShadow=true;return o};
@@ -41,7 +41,8 @@ const ball=new T.Mesh(new T.SphereGeometry(.12,18,14),new T.MeshPhongMaterial({m
 const field=g=>{const c=Math.cos(g[2]),s=Math.sin(g[2]),k=g[3]||1,kp=man(0,2,g[0]-c*.55,g[1]+s*.55,g[2]+Math.PI,S,1);fb={g,c,s,k,kp,kv:0,x:0,y:0,z:0,vx:0,vy:0,vz:0,done:0};spotBall()},spotBall=()=>{const f=fb;f.x=f.g[0]-f.c*7*f.k;f.z=f.g[1]+f.s*7*f.k;f.y=gy(f.x,f.z)+.12;f.vx=f.vy=f.vz=0;f.done=0;ball.visible=true};
 const noField=()=>{if(!fb)return;S.remove(fb.kp);fb.kp.dispose();fb=null;ball.visible=false};
 const GOL=[['Qooool!','Гооол!'],['Afərin, qaqa! Messi!','Молодец, брат! Месси!'],['Oy, buraxdım...','Ой, пропустил...'],['Bir də vur!','Ударь ещё раз!']],SAV=[['Tutdum!','Поймал!'],['Keçməz!','Не пройдёт!'],['Zəif vurdun!','Слабо ударил!']];
-const kickT=(vx,vz,up,v)=>{const f=fb;f.vx=vx;f.vz=vz;f.vy=up;cool=.35;snd.hit('bump',f.x,f.z,Math.min(.9,.25+v*.05),1.7)};
+const r2=v=>Math.round(v*100)/100,tell=(...e)=>C.sh()&&C.sh().all(...e);
+const kickT=(vx,vz,up,v)=>{const f=fb;f.own=true;tell('bk',r2(f.g[0]),r2(f.g[1]),r2(f.x),r2(f.y),r2(f.z),r2(vx),r2(vz),r2(up));f.vx=vx;f.vz=vz;f.vy=up;cool=.35;snd.hit('bump',f.x,f.z,Math.min(.9,.25+v*.05),1.7)};
 const balls=dt=>{seek-=dt;const p=isFoot()?{x:hero.px,z:hero.pz}:me;if(seek<0){seek=.7;let b=null,d=touch?38:55;for(const c of city.chunks.values())if(c.go&&Math.abs(c.x-p.x)<400&&Math.abs(c.z-p.z)<400)for(const g of c.go){const q=Math.hypot(g[0]-p.x,g[1]-p.z);if(q<d){d=q;b=g}}if(fb){const q=Math.hypot(fb.g[0]-p.x,fb.g[1]-p.z);if(q>(touch?60:85))noField()}if(!fb&&b&&PPL.kids.length)field(b)}
  if(!fb)return;const f=fb;cool-=dt;
   
@@ -54,14 +55,14 @@ const balls=dt=>{seek-=dt;const p=isFoot()?{x:hero.px,z:hero.pz}:me;if(seek<0){s
   
  const dx=f.x-f.g[0],dz=f.z-f.g[1],u=dx*f.c-dz*f.s,v=dx*f.s+dz*f.c,hw=1.5*f.k;
  const want=Math.max(-hw*.8,Math.min(hw*.8,u>-14*f.k?v*.85:0)),st=Math.max(-2.1*dt,Math.min(2.1*dt,want-f.kv));f.kv+=st;const kx=f.g[0]-f.c*.55+f.s*f.kv,kz=f.g[1]+f.s*.55+f.c*f.kv;f.kp.position.set(kx,gy(kx,kz),kz);const mv=Math.abs(st)>dt*.7?0:2;if(f.m!==mv){f.m=mv;mode(f.kp,mv)}
- if(!f.done&&cool<.2&&Math.hypot(f.x-kx,f.z-kz)<.42&&f.y-gr<1.45&&sp2>1.5&&f.vx*f.c-f.vz*f.s>0){const back=3+R()*3,t=(R()-.5)*3;kickT(-f.c*back+f.s*t,f.s*back+f.c*t,1.5,6);if(R()<.7)say({x:kx,z:kz},pick(SAV),2.2,1.6)}
+ if(f.own!==false&&!f.done&&cool<.2&&Math.hypot(f.x-kx,f.z-kz)<.42&&f.y-gr<1.45&&sp2>1.5&&f.vx*f.c-f.vz*f.s>0){const back=3+R()*3,t=(R()-.5)*3;kickT(-f.c*back+f.s*t,f.s*back+f.c*t,1.5,6);if(R()<.7)say({x:kx,z:kz},pick(SAV),2.2,1.6)}
  if(!f.done&&u>0&&u<1.1*f.k&&Math.abs(v)<hw&&f.y-gr<2*f.k){f.done=2.4;f.vx*=.15;f.vz*=.15;score++;say({x:kx,z:kz},pick(GOL),2.8,1.6);snd.hit('crowd',f.x,f.z,.7,1.1);toast('Гол! Счёт: '+score);if(score%5===0)LIFE.pay(2,'за пять голов');hero.v<1&&0}
  if(f.done>0){f.done-=dt;if(f.done<=0)spotBall()}else if(Math.hypot(dx,dz)>34*f.k)spotBall()};
  
 let ev=null,wait=touch?30:24,last=-1;const box=G([[bx(.42,.62,.36),'#1d1f22',0,.31,0],[cy(.13,.13,.03,18),'#3a3e42',0,.2,.18],[cy(.07,.07,.03,14),'#3a3e42',0,.45,.18],[bx(.1,.02,.02),'#d33',.12,.58,.19]]);box.attributes.position.needsUpdate=true;
 const BAGS=G([[bx(.34,.36,.2),'#c8b48a',0,.18,0],[bx(.3,.4,.22),'#4f7a45',.36,.2,.05],[sp(.07,8),'#d8732c',.0,.38,0],[sp(.07,8),'#d03a26',.1,.38,.03],[cy(.03,.035,.3,8),'#d9a45a',.4,.46,.05]]),PURSE=G([[bx(.13,.025,.1),'#5a2f1a',0,.02,0],[bx(.05,.004,.06),'#7fb08a',.02,.036,.03]]);
 const ringM=new T.MeshBasicMaterial({color:0xff8a4a,transparent:true,opacity:.8,depthWrite:false}),ringG=new T.TorusGeometry(.9,.05,6,30);ringG.rotateX(Math.PI/2);
-const end=t=>{if(!ev)return;for(const m of ev.ms){S.remove(m);m.isInstancedMesh&&m.dispose()}ev=null;wait=t||(touch?85:65)+R()*50};
+const end=t=>{if(!ev)return;if(ev.mine)tell('ee',ev.seed);for(const m of ev.ms){S.remove(m);m.isInstancedMesh&&m.dispose()}ev=null;wait=t||(touch?85:65)+R()*50};
 const face=(m,x,z)=>{m.rotation.y=Math.atan2(-(z-m.position.z),x-m.position.x)},pt=m=>({x:m.position.x,z:m.position.z});
 const put=(g,x,z,h=0,m=mat)=>{const o=mesh(g,m);o.position.set(x,gy(x,z),z);o.rotation.y=h;S.add(o);ev.ms.push(o);return o},who=(k,mo,x,z,h,kid)=>{const m=man(k,mo,x,z,h,S,kid);ev.ms.push(m);return m};
 const walkTo=(m,x,z,v,dt)=>{const dx=x-m.position.x,dz=z-m.position.z,l=Math.hypot(dx,dz);if(l<.15){if(m.w){m.w=0;mode(m,2)}return true}if(!m.w){m.w=1;mode(m,0)}m.rotation.y=Math.atan2(-dz,dx);let X=m.position.x+dx/l*Math.min(l,v*dt),Z=m.position.z+dz/l*Math.min(l,v*dt);const h=city.hit(X,Z,.3);if(h){X+=h[0]*h[2]-h[1]*v*dt*.6;Z+=h[1]*h[2]+h[0]*v*dt*.6}m.position.set(X,gy(X,Z),Z);return false};
@@ -77,12 +78,18 @@ const EV={
   
  way:(x,z)=>{const L=mets.slice().sort((a,b)=>Math.hypot(a.node.x-x,a.node.z-z)-Math.hypot(b.node.x-x,b.node.z-z));if(L.length<3)return false;const m=who(pick([...WOM,...MEN]),2,x,z,R()*6),right=L[0].name;ev.src=pt(m);ev.hi=[['Excuse me! Metro, please?','Извините! Где метро?']];ev.act=()=>ev.ok?null:['Подсказать дорогу',()=>{face(m,hero.px,hero.pz);const o=[L[0],L[1+Math.floor(R()*2)],L[3+Math.floor(R()*3)]||L[2]].filter((q,i,a)=>q&&a.indexOf(q)===i).sort(()=>R()-.5);LIFE.open({who:'Турист',az:'Ən yaxın metro hansıdır?',ru:'Какая станция метро ближе всего?',at:null,any:1,life:40,opts:o.map(q=>[q.name,()=>{ev.ok=1;hero.gesture(6,2.2);const g=q.name===right;mode(m,g?5:2);say(pt(m),g?['Çox sağ ol! Bakı gözəldir!','Спасибо! Баку прекрасен!']:['Hmm... xəritədə başqa cürdür.','Хм... на карте по-другому.'],4);if(g){LIFE.pay(2,'за подсказку');LIFE.rep(1)}else toast('Ближе всего '+right);ev.life=9}])})}]}};
 const KEYS=Object.keys(EV);
-const start=k=>{end();const a=hero.h+(R()-.5)*1.6,d=13+R()*9,p=LIFE.findSpot(hero.px+Math.cos(a)*d,hero.pz-Math.sin(a)*d,8);if(!p||Math.abs(gy(...p)-hero.position.y)>5){wait=6;return}ev={k,ms:[],life:150,r:2.6,sh:.5,src:{x:p[0],z:p[1]}};if(EV[k](...p)===false)end(5)};
-const events=dt=>{if(!ev){if(isFoot()&&!busy()&&!hero.ug&&!LIFE.dlg&&(wait-=dt)<0){let i;do i=Math.floor(R()*KEYS.length);while(i===last);last=i;start(KEYS[i])}return}
- const p=isFoot()?hero:{px:me.x,pz:me.z},d=D(ev.src,p);ev.life-=dt;ev.sh-=dt;if(ev.life<0&&(d>6||ev.life<-6)||d>(ev.go?140:75))return end();ev.tick&&ev.tick(dt,d);if(ev&&ev.sh<0&&d<22&&isFoot()&&!busy()&&!(ev.go)){ev.sh=6.5;if(ev.say2)ev.say2();if(ev.hi&&!ev.ok&&ev.life>10)say(ev.src,pick(ev.hi),3.6)}};
+/* a scene is the same for everybody: chance in it runs from one number, which is told to the others */
+const begin=(k,p,seed,life)=>{let q=seed%2147483646+1;R=()=>(q=(q*16807)%2147483647)/2147483647;ev={k,seed,ms:[],life:life||150,r:2.6,sh:.5,src:{x:p[0],z:p[1]},p};let ok=true;try{ok=EV[k](...p)!==false}finally{R=Math.random}if(!ok)end(5);return ok};
+const start=k=>{end();const a=hero.h+(R()-.5)*1.6,d=13+R()*9,p=LIFE.findSpot(hero.px+Math.cos(a)*d,hero.pz-Math.sin(a)*d,8);if(!p||Math.abs(gy(...p)-hero.position.y)>5){wait=6;return}if(begin(k,p,Math.floor(Math.random()*2e9))){ev.own=1;tellT=0}};let tellT=0,stepT=0;
+/* what the others did */
+const hear=(who,k,...a)=>{const n=v=>typeof v==='number'&&isFinite(v)&&Math.abs(v)<4e9;if(k==='ev'){const [kd,x,z,seed,life,lock]=a;if(!EV[kd]||![x,z,seed,life].every(n)||ev||busy())return;const p=isFoot()?hero:{px:me.x,pz:me.z};if(Math.hypot(x-p.px,z-p.pz)>70)return;if(begin(kd,[x,z],seed,Math.min(150,Math.max(5,life)))&&lock)ev.lock=who}
+ else if(k==='ea'){if(ev&&ev.seed===a[0]&&!ev.mine){ev.lock=who;ev.ok=1}}else if(k==='ee'){if(ev&&ev.seed===a[0]&&ev.lock===who)ev.life=Math.min(ev.life,3)}else if(k==='ep'){if(ev&&ev.seed===a[0]&&ev.lock===who&&n(a[1])&&n(a[2]))ev.tg=[a[1],a[2]]}
+ else if(k==='bk'){const f=fb;if(!f||!a.every(n)||Math.hypot(f.g[0]-a[0],f.g[1]-a[1])>1)return;f.own=false;f.done=0;[f.x,f.y,f.z]=[a[2],a[3],a[4]];f.vx=Math.max(-20,Math.min(20,a[5]));f.vz=Math.max(-20,Math.min(20,a[6]));f.vy=Math.max(-8,Math.min(8,a[7]));cool=.35}};
+const events=dt=>{if(!ev){if(isFoot()&&!busy()&&!hero.ug&&!LIFE.dlg&&(wait-=dt)<0){if(C.sh()&&!C.sh().first(90)){wait=5;return}let i;do i=Math.floor(R()*KEYS.length);while(i===last);last=i;start(KEYS[i])}return}
+ const p=isFoot()?hero:{px:me.x,pz:me.z},d=D(ev.src,p);ev.life-=dt;ev.sh-=dt;if(ev.life<0&&(d>6||ev.life<-6)||d>(ev.go?140:75))return end();if(ev.tg&&ev.ms[0]){walkTo(ev.ms[0],ev.tg[0],ev.tg[1],2.4,dt);ev.src=pt(ev.ms[0])}else ev.tick&&ev.tick(dt,d);if(ev&&(tellT-=dt)<0){tellT=6;if(ev.mine||ev.own||!ev.lock&&(!C.sh()||C.sh().first(70)))tell('ev',ev.k,r2(ev.p[0]),r2(ev.p[1]),ev.seed,Math.round(ev.life),ev.mine?1:0)}if(ev&&ev.mine&&ev.k==='bags'&&(stepT-=dt)<0){stepT=.5;const q=ev.ms[0].position;tell('ep',ev.seed,r2(q.x),r2(q.z))}if(ev&&ev.sh<0&&d<22&&isFoot()&&!busy()&&!(ev.go)){ev.sh=6.5;if(ev.say2)ev.say2();if(ev.hi&&!ev.ok&&ev.life>10)say(ev.src,pick(ev.hi),3.6)}};
 LIFE.more.push((x,z)=>{let b=null;const t=(l,q,g)=>{if(!b||q<b[1])b=[l,q,g]};if(busy()||hero.ug)return null;
- if(ev&&ev.act){const d=Math.hypot(ev.src.x-x,ev.src.z-z);if(d<ev.r){const a=ev.act();if(a)t(a[0],d*.1,a[1])}}
+ if(ev&&ev.act&&!ev.lock){const d=Math.hypot(ev.src.x-x,ev.src.z-z);if(d<ev.r){const a=ev.act();if(a)t(a[0],d*.1,()=>{/* one helps, the others only watch; anyone may join a dance */if(ev&&ev.k!=='circle'&&!ev.mine){ev.mine=1;tell('ea',ev.seed)}a[1]()})}}
  for(const o of TEA)if(o.g&&Math.hypot(o.x-x,o.z-z)<6)for(const q of o.t){const d=Math.hypot(q.x-x,q.z-z);if(d<1.7)t('Сесть в чайхане',d*.7,()=>sitTea(o,q))}
  const n=bench();if(n)t('Посидеть',n[1]*1.1,()=>sitBench(n[0]));return b});
 let tn=0;const tick=dt=>{tn+=dt;if(tn>.4){tn=0;teaPlace();const p=isFoot()?{x:hero.px,z:hero.pz}:me;for(const o of TEA){const d=Math.hypot(o.x-p.x,o.z-p.z);if(d<(touch?90:150)&&!o.g)teaShow(o);if(o.g)o.g.visible=d<(touch?100:170)}}if(!LIFE.seat&&mate)left();balls(dt);events(dt)};
-return{tick,TEA,start,end,EV,bench,sitBench,sitTea,get ev(){return ev},get fb(){return fb},get score(){return score}}};
+return{hear,tick,TEA,start,end,EV,bench,sitBench,sitTea,get ev(){return ev},get fb(){return fb},get score(){return score}}};
