@@ -7,8 +7,10 @@ const server=createServer((q,r)=>{r.writeHead(200,{'content-type':'application/j
 const wss=new WebSocketServer({server,maxPayload:4096});
 const say=(ws,m)=>{if(ws.readyState===1&&ws.bufferedAmount<262144)ws.send(m)};
 const near=(me,m)=>{for(const [id,c] of all)if(c!==me&&c.key===me.key)say(c.ws,m)};
+/* a piece of speech, 60 ms: to the whole company, or in the shared city to those within earshot. It is passed on and forgotten */
+const FAR=60,voice=(me,id,raw)=>{if(raw.length<8||raw.length>600)return;const now=Date.now();if(now-(me.vt||0)>1000){me.vt=now;me.vn=0}if(++me.vn>22)return;const open=me.key[0]==='|',a=me.p&&me.p.s;if(open&&!Array.isArray(a))return;let m=null;for(const c of all.values()){if(c===me||c.key!==me.key||c.ws.readyState!==1||c.ws.bufferedAmount>24576)continue;if(open){const b=c.p&&c.p.s;if(!Array.isArray(b)||!(Math.hypot(a[0]-b[0],a[1]-b[1])<FAR))continue}m=m||Buffer.concat([Buffer.from(pub(id),'latin1'),raw]);c.ws.send(m)}};
 wss.on('connection',ws=>{let id=null,me=null;ws.isAlive=true;ws.on('pong',()=>{ws.isAlive=true});ws.on('error',()=>{});
- ws.on('message',raw=>{let m;try{m=JSON.parse(raw)}catch{return}if(!m||typeof m!=='object')return;
+ ws.on('message',(raw,bin)=>{if(bin)return me&&me.key!==null?voice(me,id,raw):undefined;let m;try{m=JSON.parse(raw)}catch{return}if(!m||typeof m!=='object')return;
   if(!id){if(typeof m.id!=='string'||!/^[a-z0-9]{12,32}$/.test(m.id))return ws.close(1008,'id');if(all.size>=MAX&&!all.has(m.id))return ws.close(1013,'full');id=m.id;const old=all.get(id);me={ws,p:null,key:null,t:Date.now(),n:0};all.set(id,me);if(old){old.key=null;old.ws.close(1000,'replaced')}say(ws,JSON.stringify({hi:INST,n:all.size}));return}
   /* thirty messages a second at the most */const now=Date.now();if(now-me.t>1000){me.t=now;me.n=0}if(++me.n>30)return;
   const p=m.p;if(p===null){if(me.key!==null)near(me,JSON.stringify({l:pub(id)}));me.key=null;me.p=null;return}if(!p||typeof p!=='object'||Array.isArray(p))return;

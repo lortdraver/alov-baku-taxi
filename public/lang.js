@@ -412,6 +412,17 @@ Qız Qalası помнит его ещё крепостью|Qız Qalası onu həl
 Девушка|Qız|Girl
 Отправь другу ссылку. Он нажмёт «Играть онлайн», и вы в одном городе. Аккаунт не нужен.|Dostuna linki göndər. O, «Onlayn oyna» düyməsini basacaq və eyni şəhərdə olacaqsınız. Hesab lazım deyil.|Send your friend the link. They press “Play online” and you are in the same city. No account needed.
 Сервер игры не ответил. Проверь интернет и нажми ещё раз. [*]|Oyun serveri cavab vermədi. İnterneti yoxla və yenidən bas. [*]|The game server did not answer. Check the internet and press again. [*]
+Микрофон|Mikrofon|Microphone
+Микрофон вкл|Mikrofon açıq|Mic on
+Сначала нажми «Онлайн»|Əvvəlcə «Onlayn» bas|Press “Online” first
+Этот браузер не даёт микрофон. Открой игру в Safari или Chrome.|Bu brauzer mikrofonu vermir. Oyunu Safari və ya Chrome-da aç.|This browser gives no microphone. Open the game in Safari or Chrome.
+Микрофон включён. Слышит твоя компания|Mikrofon açıqdır. Səni öz dostların eşidir|Mic is on. Your group can hear you
+Микрофон включён. Слышат те, кто рядом|Mikrofon açıqdır. Səni yaxındakılar eşidir|Mic is on. People nearby can hear you
+Микрофон запрещён. Разреши его для этого сайта в настройках браузера.|Mikrofona icazə yoxdur. Brauzer ayarlarında bu sayt üçün icazə ver.|The mic is blocked. Allow it for this site in the browser settings.
+Микрофон не найден|Mikrofon tapılmadı|No microphone found
+Микрофон не включился. Попробуй ещё раз.|Mikrofon açılmadı. Yenidən yoxla.|The mic did not start. Try again.
+Заглушить: *|Səsini kəs: *|Mute: *
+Слышать: *|Səsini aç: *|Unmute: *
 Claude не пустил в онлайн. Войди в свой аккаунт Claude. Если игра не твоя, попроси владельца пригласить тебя по почте через «Поделиться». [*]|Claude onlayna buraxmadı. Claude hesabına daxil ol. Oyun sənin deyilsə, sahibindən xahiş et ki, səni «Paylaş» ilə e-poçtla dəvət etsin. [*]|Claude did not let you online. Sign in to your Claude account. If the game is not yours, ask its owner to invite you by email through “Share”. [*]
 Claude не ответил. Проверь интернет, войди в аккаунт Claude и нажми ещё раз. [*]|Claude cavab vermədi. İnterneti yoxla, Claude hesabına daxil ol və yenidən bas. [*]|Claude did not answer. Check the internet, sign in to Claude and press again. [*]
 Онлайн работает только в игре, открытой на claude.ai или в приложении Claude. [*]|Onlayn yalnız claude.ai-də və ya Claude tətbiqində işləyir. [*]|Online works only when the game is open on claude.ai or in the Claude app. [*]
