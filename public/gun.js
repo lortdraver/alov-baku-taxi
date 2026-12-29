@@ -16,7 +16,7 @@ const shoot=()=>{if(!on()||cd>0||rel>0||hero.kn>0)return;if(ammo<=0){rel=1.3;snd
  tg.attributes.position.array.set([gx,y,gz,X,Y,Z]);tg.attributes.position.needsUpdate=true;tr.material.opacity=.75;FX.glow.put({x:gx,y,z:gz,vx:0,vy:0,vz:0,l:.06,s0:.5,s1:.15,a:1,c:[3,2,.8]});FX.smoke(gx,y,gz,c*1.5,-s*1.5,{a:.16,s0:.08,s1:.6,l:.7});bang();C.shake(.05);
  TR.wake(hero.px+c*14,hero.pz-s*14,16,touch?4:10);TR.scare(hero.px,hero.pz,46,true);POL.crime('shot',8);
  const b=r.b;if(b&&b.k===0){const o=b.o;TR.knock(o,D.x*2.4,D.z*2.4,.7);if(o.fl)o.fl.len=9+Math.random()*7;POL.crime('wound',9);LIFE.rep(-1)}
- else if(b&&b.k===1){const o=b.o;FX.sparks(X,Y,Z,-D.x,-D.z,3,touch?4:9);if(!o.bus){CR.dmg(o,-D.x,-D.z,6);o.hur=6;o.v=Math.max(o.v||0,6);o.shots=(o.shots||0)+1}CR.noise(5,X,Z)}
+ else if(b&&b.k===1){const o=b.o;FX.sparks(X,Y,Z,-D.x,-D.z,3,touch?4:9);if(!o.bus){const SH=C.sh();if(SH.F&&o.nid!==undefined)SH.up('gs',o.nid);CR.dmg(o,-D.x,-D.z,6);o.hur=6;o.v=Math.max(o.v||0,6);o.shots=(o.shots||0)+1}CR.noise(5,X,Z)}
  else if(b&&b.k===2){FX.sparks(X,Y,Z,-D.x,-D.z,3,6);CR.dmg(me,-D.x,-D.z,5)}
  else if(r.t<94){FX.sparks(X,Y,Z,-D.x*.6,-D.z*.6,2,touch?2:4);FX.smoke(X,Y,Z,-D.x,-D.z,{a:.3,s0:.1,s1:.8,l:.8,c:[.6,.56,.5]})}};
 addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0&&e.target&&e.target.id==='gl'&&on()){down=true;shoot()}});addEventListener('pointerup',()=>down=false);
