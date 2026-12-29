@@ -8,7 +8,7 @@ const STATIONS=[
  
  
 const title=n=>n.replace(/\.[^.]+$/,'').replace(/\s*\(\d+\)$/,'').replace(/[_+]+/g,' ').replace(/\s*-?\s*BiG\.AZ\s*$/i,'').replace(/^mp3indirdur-/i,'').replace(/\(\s*(freemusics|Azeri Music)\)?/ig,'').replace(/\s+\)/g,'').replace(/^([^ ]+)$/,m=>m.replace(/-/g,' ')).replace(/\s+/g,' ').trim();
-const RADIO=fetch('radio/list.json').then(r=>r.ok?r.json():{}).then(l=>{for(const s of STATIONS){const seen=new Set(),f=(l[s.id]||[]).map(n=>Array.isArray(n)?['radio/'+n[0],n[1]]:['radio/'+s.id+'/'+encodeURIComponent(n),title(n)]).filter(([,t])=>!seen.has(t)&&seen.add(t));if(f.length)s.t=l.only?f:f.concat(s.t)}}).catch(()=>{});
+const RADIO=fetch('radio/list.json').then(r=>r.ok?r.json():{}).then(l=>{ for(const id of l._new||[])if(!STATIONS.some(s=>s.id===id))STATIONS.push({id,n:id,c:['#ffb35c','#7fe0c0','#ff8fb0','#a9c4ff','#e6e07a'][STATIONS.length%5],t:[]});for(const s of STATIONS)if((l._off||[]).includes(s.id))s.t=[];for(const s of STATIONS){const seen=new Set(),f=(l[s.id]||[]).map(n=>Array.isArray(n)?['radio/'+n[0],n[1]]:['radio/'+encodeURIComponent(s.id)+'/'+encodeURIComponent(n),title(n)]).filter(([,t])=>!seen.has(t)&&seen.add(t));if(f.length)s.t=l.only?f:f.concat(s.t)}}).catch(()=>{});
 const buildSound=({me,hero,city,foc,isFoot,mem,wheelAt,mosque})=>{
 let sw=0,li=0,ac=null,on=false,out,buf={},loops={},eng=null,car=0;const B=new Map(),LOW=matchMedia('(pointer:coarse)').matches;const lv=(k,d)=>{const v=parseFloat(mem.get(k));return isFinite(v)?Math.max(0,Math.min(1.5,v)):d};let RV=lv('vrad',1),FV=lv('vfx',1),bus;
 const get=n=>{if(!B.has(n))B.set(n,fetch('snd/'+n+'.mp3').then(r=>{if(!r.ok)throw Error(n);return r.arrayBuffer()}).then(a=>new Promise((ok,no)=>{const O=window.OfflineAudioContext||window.webkitOfflineAudioContext;let d=ac; if(LOW&&O)try{d=new O(1,1,24000)}catch(e){}d.decodeAudioData(a,ok,d===ac?no:()=>no())})).then(b=>buf[n]=b).catch(()=>null));return B.get(n)};
@@ -35,7 +35,7 @@ const PLS=[],places=(o,W,t)=>{const m={};for(const p of PLS){const d=Math.hypot(
 const api={ level(k,v){if(v===undefined)return k==='radio'?RV:FV;mem.set(k==='radio'?'vrad':'vfx',v);if(k==='radio')RV=v;else{FV=v;if(out)out.gain.setTargetAtTime(v,ac.currentTime,.05)}},vol(n,v,k){if(!ac)return;const l=loops[n]||(v>.003?lp(n):null);if(l&&l.g&&Math.abs(l.v-v)>.003){l.v=v;l.g.gain.setTargetAtTime(v,ac.currentTime,k||.1)}},place(n,x,z,r,v,f){PLS.push({n,x,z,r,v,...f})},STATIONS,mine,get on(){return on},get ac(){return ac},get out(){return out},hit,click,get,buf,get station(){return st},set onSong(f){onSong=f},
  pauseR(){au.pause()},
  set(v){on=v;if(v&&!ac){try{init()}catch(e){on=false;return}}if(!ac)return;v?ac.resume():ac.suspend();if(!v)au.pause();else if(st>=0&&!isFoot())playT()},
- next(){tune(st+1>=STATIONS.length?-1:st+1);return st},tune,song(){ti++;playT()},
+ next(){let k=st+1;while(k<STATIONS.length&&!list(k).length)k++;tune(k>=STATIONS.length?-1:k);return st},tune,song(){ti++;playT()},
  async add(k,files){await load;const d=await DB;let n=0;for(const f of files){if(!/^audio\//.test(f.type)&&!/\.(mp3|m4a|ogg|wav|flac|aac|opus)$/i.test(f.name))continue;const r={st:STATIONS[k].id,name:f.name.replace(/\.[^.]+$/,'').slice(0,60),blob:f};mine[k].unshift(r);n++;if(d)try{const q=d.transaction('t','readwrite').objectStore('t').add(r);q.onsuccess=()=>r.id=q.result;q.onerror=e=>e.preventDefault()}catch(e){}}if(st===k){ti=0;playT()}return n},
  async drop(k){const d=await DB;for(const r of mine[k])if(d&&r.id)try{d.transaction('t','readwrite').objectStore('t').delete(r.id)}catch(e){}mine[k].length=0},
   
