@@ -3,7 +3,7 @@ import {createServer} from 'node:http';
 import {randomUUID} from 'node:crypto';
 import {WebSocketServer} from 'ws';
 const INST=randomUUID().slice(0,8),MAX=60,all=new Map();/* id -> {ws,p,key,t,n} */
-const server=createServer((q,r)=>{r.writeHead(200,{'content-type':'application/json','cache-control':'no-store'});r.end(JSON.stringify({ok:true,inst:INST,players:all.size}))});
+const server=createServer((q,r)=>{r.writeHead(200,{'content-type':'application/json','cache-control':'no-store'});r.end(JSON.stringify({ok:true,inst:INST,region:process.env.VERCEL_REGION||'',players:all.size}))});
 const wss=new WebSocketServer({server,maxPayload:4096});
 const say=(ws,m)=>{if(ws.readyState===1&&ws.bufferedAmount<262144)ws.send(m)};
 const near=(me,m)=>{for(const [id,c] of all)if(c!==me&&c.key===me.key)say(c.ws,m)};
