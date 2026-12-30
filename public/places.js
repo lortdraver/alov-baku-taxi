@@ -14,7 +14,7 @@ const PLACES=(()=>{const B=new Set([3786,7289,2032,2033,2591]);let on=false;cons
  hall:(x,z)=>on&&[[-2930,1090,30],[5770,-3985,34]].some(p=>Math.hypot(x-p[0],z-p[1])<p[2])}})();
 const buildPlaces=C=>{if(!PLACES.on)return null;
 const {T,S,city,touch,night,AU,X}=C,{H,boxS,segS,cirS,col}=city,hc=c=>{const q=col(c);return[q.r,q.g,q.b]},GL=[],lampM=[],L=[];
-const plain=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}),glass=new T.MeshPhongMaterial({vertexColors:true,side:T.DoubleSide,specular:0x8fb0b8,shininess:70,emissive:0xffd9a0,emissiveIntensity:0});
+const plain=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}),litM=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,emissive:col('#c99a55'),emissiveIntensity:0}),glass=new T.MeshPhongMaterial({vertexColors:true,side:T.DoubleSide,specular:0x8fb0b8,shininess:70,emissive:0xffd9a0,emissiveIntensity:0});
 const mk=(x,z,an,y)=>{const c=Math.cos(an),s=Math.sin(an),B={p:[[],[]],g:[[],[]]};y=y===undefined?H(x,z):y;const g=new T.Group();g.position.set(x,y,z);g.rotation.y=an;
  const w=(u,v)=>[x+u*c+v*s,z-u*s+v*c],tri=(k,a,b,d,cl)=>{B[k][0].push(...a,...b,...d);B[k][1].push(...cl,...cl,...cl)};
  const F={x,z,y,an,g,w,
@@ -26,7 +26,7 @@ const mk=(x,z,an,y)=>{const c=Math.cos(an),s=Math.sin(an),B={p:[[],[]],g:[[],[]]
   wall(u0,v0,u1,v1){const a=w(u0,v0),b=w(u1,v1);segS(a[0],a[1],b[0],b[1]);return F},
   /* a painted board, w wide and h high, its middle at u,y,v, turned by r */
   sign(W,Hh,u,yy,v,r,paint,o){const pw=Math.min(1024,2**Math.ceil(Math.log2(W*(touch?48:80)))),ph=Math.max(32,2**Math.round(Math.log2(pw*Hh/W))),t=city.canvas(pw,ph,(q,a,b)=>{q.save();q.scale(a/W,b/Hh);paint(q,W,Hh);q.restore()});t.anisotropy=touch?4:8;const m=o&&o.glow?new T.MeshBasicMaterial({map:t,toneMapped:false,transparent:!!o.clear,alphaTest:o.clear?.3:0}):new T.MeshLambertMaterial({map:t,emissive:0xffffff,emissiveMap:t,emissiveIntensity:0,transparent:!!(o&&o.clear),alphaTest:o&&o.clear?.3:0});if(!(o&&o.glow))lampM.push(m);const e=new T.Mesh(new T.PlaneGeometry(W,Hh),m);e.position.set(u,yy,v);e.rotation.y=r||0;g.add(e);return F},
-  end(R){for(const k of ['p','g'])if(B[k][0].length){const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(B[k][0],3));q.setAttribute('color',new T.Float32BufferAttribute(B[k][1],3));q.computeVertexNormals();const m=new T.Mesh(q,k==='g'?glass:plain);m.castShadow=k==='p';m.receiveShadow=true;g.add(m)}g.visible=false;S.add(g);L.push({x,z,g,R:(R||900)*(touch?.7:1)});return F}};return F};
+  end(R,lit){for(const k of ['p','g'])if(B[k][0].length){const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(B[k][0],3));q.setAttribute('color',new T.Float32BufferAttribute(B[k][1],3));q.computeVertexNormals();const m=new T.Mesh(q,k==='g'?glass:lit?litM:plain);m.castShadow=k==='p';m.receiveShadow=true;g.add(m)}g.visible=false;S.add(g);L.push({x,z,g,R:(R||900)*(touch?.7:1)});return F}};return F};
 const FT='"Golos Text",system-ui,sans-serif',txt=(q,s,x,y,h,c,mw,w)=>{q.font=`${w||800} ${h}px ${FT}`;q.textAlign='center';q.textBaseline='middle';q.fillStyle=c;q.fillText(s,x,y,mw)};
 /* the coloured M of the metro */
 const metroM=(q,x,y,h)=>{q.lineWidth=h*.2;q.lineCap='round';q.lineJoin='round';const P=[[-.55,.4],[-.28,-.4],[0,.3],[.28,-.4],[.55,.4]].map(p=>[x+p[0]*h,y+p[1]*h]),K=['#e4002b','#f39200','#7ab800','#0085ca'];for(let i=0;i<4;i++){q.strokeStyle=K[i];q.beginPath();q.moveTo(...P[i]);q.lineTo(...P[i+1]);q.stroke()}};
@@ -131,5 +131,7 @@ let nF=0;for(const [i,[cx,cz]] of ((C.cranes)||[]).entries()){const an=(i*.7)%1.
  F.end(520)}
 PLACES.fences=nF;
 
-let was=-1;const tick=(x,z)=>{for(const o of L)o.g.visible=Math.hypot(o.x-x,o.z-z)<o.R;const n=night()?1:0;if(n!==was){was=n;glass.emissiveIntensity=n?.42:0;shopM.emissiveIntensity=n?.95:.12;for(const m of lampM)m.emissiveIntensity=n?.8:.05}};
+for(const f of PLACES.more||[])f({mk,txt,mix,city,touch,B:C.B||[],T,S,L});
+
+let was=-1;const tick=(x,z)=>{for(const o of L)o.g.visible=Math.hypot(o.x-x,o.z-z)<o.R;const n=night()?1:0;if(n!==was){was=n;glass.emissiveIntensity=n?.42:0;litM.emissiveIntensity=n?.5:0;shopM.emissiveIntensity=n?.95:.12;for(const m of lampM)m.emissiveIntensity=n?.8:.05}};
 return{tick,L}};
