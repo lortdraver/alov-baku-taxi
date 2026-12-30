@@ -46,7 +46,9 @@ const jack=c=>{const id=c.bus?'bus':KID[c.k];if(!id){say(c,['Qapı bağlıdı, q
 const place=(k,x,z,h,q,dm,pref)=>{const mine=c=>c===pref||typeof pref==='string'&&c.hold===pref,rank=c=>mine(c)?3e6:c.hold?-1:!c.s?2e6:SH().dist(c.x,c.z);let c=null,b=60;for(const o of cars)if(o.k===k&&!o.pol&&!(o.par&&!mine(o))){const r=rank(o);if(r>b){b=r;c=o}}if(!c)return;c.hold=false;
  if(k===3){C.busOff(c);Object.assign(c,{par:1,pt:0,x,z,h,v:0,s:{bus:1},empty:true,push:0,ste:0});if(q){c.b.setColorAt(0,q);c.b.instanceColor.needsUpdate=true}c.g.visible=true;C.busShow(c,.016);return}
  const n=city.near(x,z,200,s=>s.cls<8);if(!n){c.s=null;c.x=c.z=1e6;return}CR.fix(c);Object.assign(c,{s:n.o.s,dir:1,f:n.o.t,x,z,h,v:0,empty:true,wreck:1,dyn:{vx:0,vz:0,w:0,t:0}});if(q){c.tint=1;C.fleet[k].setColorAt(c.slot,q);C.fleet[k].instanceColor.needsUpdate=true}if(dm)Object.assign(CR.cd(c),dm);CR.dmg(c,0,0,4)};
-const drop=()=>{if(!taken)return;const t=taken;taken=null;if(t.c&&t.c.hold===true)t.c.hold=false;const r=v=>Math.round(v*100)/100;if(SH().F)return SH().up('dr',t.id,r(me.x),r(me.z),r(me.h),t.col?SH().hex(t.col):'');place(KID.indexOf(t.id),me.x,me.z,me.h,t.col,t.id==='bus'?null:me.dm,t.c)};
+const drop=()=>{if(!taken)return;const t=taken;taken=null;if(t.from)return;if(t.c&&t.c.hold===true)t.c.hold=false;const r=v=>Math.round(v*100)/100;if(SH().F)return SH().up('dr',t.id,r(me.x),r(me.z),r(me.h),t.col?SH().hex(t.col):'');place(KID.indexOf(t.id),me.x,me.z,me.h,t.col,t.id==='bus'?null:me.dm,t.c)};
+/* a friend's car, given into my hands: when I leave it for another, it goes back to him */
+const borrow=(id,at,k,paint,from,D)=>{drop();if(!mineId)mineId=C.current();taken={id,c:null,col:k||null,from,paint};C.take(id,k||new T.Color('#fff'),at,D,paint)};
 const back=()=>{if(!mineId)return false;drop();C.take(mineId,null,null,null);mineId=null;return true};
 /* a car standing at the kerb */
 const jackP=r=>SH().parked(r,()=>{const q=city.CARS.gone(r.x,r.z)||r;got(q.id,{x:q.x,z:q.z,h:q.a},q.col,false)});
@@ -71,4 +73,4 @@ let wt=0,hs=0,lt=0,lk=0;const tick=dt=>{const foot=isFoot(),v=foot?0:Math.hypot(
   if(o&&q<.6){const h=Math.atan2(-(o.z-c.z),o.x-c.x),t=7+Math.random()*9;c.rx={m:4,t,h};o.rx={m:pick([4,10,2]),t:t+.4,h:h+Math.PI}}else if(q<.26)c.rx={m:5,t:5+Math.random()*7,h:c.h};else if(q<.34)c.rx={m:8,t:2.6,h:c.h+R(1)};else if(q<.5){c.run=3+Math.random()*5;c.hur=c.run}else if(q<.56)c.rx={m:pick([9,10]),t:3,h:c.h}}}
  wt-=dt;if(wt<0){wt=.12;if(v>5)wake(me.x+c0*(2+v*.32),me.z-s0*(2+v*.32),3.2+v*.12);for(let i=gone.length-1;i>=0;i--){const g=gone[i],p=P();g.t-=.12;if(g.t<0&&Math.hypot(g.x-p.x,g.z-p.z)>55){if(g.m.parent){g.m.setMatrixAt(g.i,g.M0);g.m.instanceMatrix.needsUpdate=true}gone.splice(i,1)}}}
   if(!foot&&me.slip>5&&v>8&&(hs-=dt)<0){hs=2.5;scare(me.x,me.z,11)}};
-return{room,eject,lift,got,place,vanish,snapTo,knock,fall,scare,wake,temper,met,run,boom,jack,back,drop,tick,umStart,umPut,umEnd,statics,flee,get taken(){return taken},get mine(){return mineId},get gone(){return gone}}};
+return{room,eject,lift,got,borrow,place,vanish,snapTo,knock,fall,scare,wake,temper,met,run,boom,jack,back,drop,tick,umStart,umPut,umEnd,statics,flee,get taken(){return taken},get mine(){return mineId},get gone(){return gone}}};

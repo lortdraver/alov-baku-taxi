@@ -75,6 +75,7 @@ const DO={
  jk:(l,i)=>{const c=i>=216?buses[i-216]:byId('c',i),id=c&&(c.bus?'bus':KID[c.k]);if(!id||!c.s||c.hold||c.x>1e5)return;const m=['jo',id,i,Math.round(c.x*100)/100,Math.round(c.z*100)/100,Math.round(c.h*1000)/1000,hex(grab(c)),c.empty?1:0];if(!c.empty)C.TR().eject(c);C.TR().lift(c,l);to(l,...m)},
  jo:(l,id,i,x,z,h,k,e)=>{if(l!==head&&performance.now()-asked>4000||performance.now()-asked>6000)return;asked=0;if(!isFoot()||num(x,-4e4,4e4)===null||num(z,-4e4,4e4)===null||Math.hypot(x-hero.px,z-hero.pz)>25||!(id==='bus'||KID.includes(id)))return;const c=ROW[i>=216?'b':'c'].get(i);if(c)hide(c);C.TR().got(id,{x,z,h:num(h,-10,10)||0},/^#[0-9a-f]{6}$/.test(k)?new T.Color(k):null,!e)},
  dr:(l,id,x,z,h,k)=>{const n=id==='bus'?3:KID.indexOf(id);if(n<0||num(x,-4e4,4e4)===null||num(z,-4e4,4e4)===null)return;C.TR().place(n,x,z,num(h,-10,10)||0,/^#[0-9a-f]{6}$/.test(k)?new T.Color(k):null,null,l)},
+ wh:l=>NET().wheel(l),wm:(l,to)=>NET().wheelMoved(l,to),wn:(l,w)=>NET().wheelNo(l,w),wg:(l,...a)=>NET().wheelMine(l,...a),
  gn:(l,a)=>{if(Array.isArray(a)&&a.length<=24)for(let i=0;i+1<a.length;i+=2)if(num(a[i],-4e4,4e4)!==null&&num(a[i+1],-4e4,4e4)!==null)C.TR().vanish(a[i],a[i+1])}
 };
 const LED=new Set(['kn','sc','wk','bm','fe','rx','rm','ps','gs','pt','jk','dr']);
