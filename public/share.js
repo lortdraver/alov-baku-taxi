@@ -83,7 +83,7 @@ let parkAsk=null;const parked=(r,go)=>{if(!on())return go();parkAsk={r,go,t:perf
 if(SITE&&SITE.on){SITE.world.on(read);SITE.on(m=>{if(m.w!==undefined){const h=typeof m.w==='string'?m.w:0;if(h!==head){head=h;if(F)wake()}led=Array.isArray(m.f)?m.f.filter(q=>typeof q==='string').slice(0,59):[];return}
  if(m.pks)return void m.pks.forEach(q=>city.CARS.gone(+q[0],+q[1]));
  if(m.pk){const q=parkAsk;if(m.me&&q&&Math.hypot(q.r.x-m.pk[0],q.r.z-m.pk[1])<1){parkAsk=null;if(isFoot())q.go();else city.CARS.gone(m.pk[0],m.pk[1])}else if(m.no&&q){parkAsk=null;city.CARS.gone(m.pk[0],m.pk[1]);toast('Эту машину уже взяли')}else city.CARS.gone(+m.pk[0],+m.pk[1]);return}
- if(m.ride!==undefined)return NET().seated(m.ride,m.n,m.why);
+ if(m.ride!==undefined)return;/* seats are settled between the games, see net.js */
  if(Array.isArray(m.e)&&typeof m.i==='string'){const [k,...a]=m.e;if(LED.has(k)&&(F||!led.includes(m.i)))return;try{if(DO[k])DO[k](m.i,...a);else C.FUN()&&C.FUN().hear(m.i,k,...a)}catch(e){console.warn(e)}}})}
 
 const steal=c=>{if(performance.now()-asked<1500)return;asked=performance.now();up('jk',idOf(c));toast('Дёргаю дверь…')};

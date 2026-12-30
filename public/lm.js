@@ -2,7 +2,7 @@
 
 const buildLM=(T,city,LIST,PIC,touch,rich)=>{
 const {sky,SKYF,useSky,H,group}=city,g=new T.Group();group.add(g);
-const N=16,SZ=touch?(rich?512:256):512;
+const N=16,SZ=GFXP.lm;
 const arr=(img,srgb)=>{const c=document.createElement('canvas');c.width=SZ;c.height=SZ;const q=c.getContext('2d',{willReadFrequently:true}),o=new Uint8Array(SZ*SZ*4*N),w=img.width;for(let k=0;k<N;k++){q.drawImage(img,0,k*w,w,w,0,0,SZ,SZ);o.set(q.getImageData(0,0,SZ,SZ).data,k*SZ*SZ*4)}
  img.src='';c.width=c.height=0;const t=new T.DataTexture2DArray(o,SZ,SZ,N);t.format=T.RGBAFormat;t.type=T.UnsignedByteType;t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=touch?(rich?8:2):16;t.needsUpdate=true;return SLIM.tex(t)};
 const ca={value:arr(PIC.c)},na={value:arr(PIC.n)};
@@ -51,13 +51,16 @@ const by=new Map(),E=LIST.L.filter(e=>e.n!=='neftch').map(e=>{let lo=1e9,hi=-1e9
 const place=(e,m)=>{const o=new T.Mesh(geo(m),mat);o.position.set(e.x,e.y,e.z);o.scale.setScalar(m.S);o.updateMatrix();o.matrixAutoUpdate=false;o.receiveShadow=true;g.add(o);return o};
 const base=new URL('.',location.href).href,W=[];let id=0,busy=0;const jobs=new Map(),q=[];
 const worker=()=>{const w=new Worker('lmw.js');w.onmessage=e=>{const j=jobs.get(e.data.id);if(j)j(e.data)};w.onerror=()=>{for(const [k,j] of jobs)j({id:k,err:1})};return w};
-const ask=(u,at,cb,key)=>{const i=++id;W.length||W.push(worker());let n=0;jobs.set(i,r=>{if(r.err||++n===at.length)jobs.delete(i);cb(r)});W[0].postMessage({id:i,u,at,base,key})};
-const st={left:0,ready:false};const E0=E.filter(e=>e.q===undefined),PQ=[];for(const e of E)if(e.q!==undefined)(PQ[e.q]||(PQ[e.q]={l:[],s:0})).l.push(e);st.left=E0.length;ask(REG+'lm/far.json',E0.map(e=>e.f[0]),r=>{if(r.err){st.err=r.err;return}const e=by.get(r.m.n);e.far=place(e,r.m);e.far.visible=!e.near;e.far.castShadow=false;if(!--st.left)st.ready=true},'far');
-const RN=touch?(rich?300:200):460,FL=touch?2200:4200;
-const HN=touch?(rich?75:48):150,HF=touch?480:720;
+const ask=(u,at,cb,key,raw)=>{const i=++id;W.length||W.push(worker());let n=0;jobs.set(i,r=>{if(r.err||++n===at.length)jobs.delete(i);cb(r)});W[0].postMessage({id:i,u,at,base,key,raw})};
+const st={left:0,ready:false};const E0=E.filter(e=>e.q===undefined),PQ=[];for(const e of E)if(e.q!==undefined)(PQ[e.q]||(PQ[e.q]={l:[],s:0})).l.push(e);
+/* a computer takes all the known houses at once; a phone only those near enough to be seen, and lets go of those left behind */
+const PHN=GFXP.phone&&!REG,seen=e=>(e.h>90?2600:e.h>42?1400:e.h>24?800:560)*[.6,.85,1][GFXP.lvl];let fb=0;const roam=(x,z)=>{let b=null,bd=1e9;for(const e of E0){const d=Math.hypot(e.x-x,e.z-z)-e.r,l=seen(e);if(e.far){if(d>l*1.2+160){g.remove(e.far);e.far.geometry.dispose();e.far=null;e.fs=0}}else if(!e.fs&&d<l&&d<bd){bd=d;b=e}}if(b&&fb<2){fb++;b.fs=1;ask('m/lm/f/'+b.n+'.bin',[0],r=>{fb--;if(r.err){setTimeout(()=>{b.fs=0},6000);return}b.far=place(b,r.m);b.far.visible=!b.near;b.far.castShadow=false},'',1)}};
+if(PHN)st.ready=true;else st.left=E0.length;if(!PHN)ask(REG+'lm/far.json',E0.map(e=>e.f[0]),r=>{if(r.err){st.err=r.err;return}const e=by.get(r.m.n);e.far=place(e,r.m);e.far.visible=!e.near;e.far.castShadow=false;if(!--st.left)st.ready=true},'far');
+const RN=GFXP.lmd,FL=touch?2200:4200;
+const HN=touch?[0,45,75][GFXP.lvl]:150,HF=touch?[300,380,480][GFXP.lvl]:720;
  
 const parts=(x,z)=>{for(let i=0;i<PQ.length;i++){const p=PQ[i];if(!p||p.s)continue;let d=1e9;for(const e of p.l)d=Math.min(d,Math.hypot(e.x-x,e.z-z));if(d>HF+(touch?200:450))continue;p.s=1;ask(REG+'lm/hfar'+i+'.json',p.l.map(e=>e.f[0]),r=>{if(r.err){setTimeout(()=>{p.s=0},8000);return}const e=by.get(r.m.n);e.far=place(e,r.m);e.far.visible=!e.near;e.far.castShadow=false},'far');return}};
-const update=(x,z)=>{if(st.ready)parts(x,z);let best=null,bd=1e9;for(const e of E){const hh=e.q!==undefined,d=Math.max(0,Math.hypot(e.x-x,e.z-z)-e.r),lim=hh?HN:RN+Math.min(e.h,130)*(touch?.5:1.2);
+const update=(x,z)=>{if(PHN)roam(x,z);if(st.ready)parts(x,z);let best=null,bd=1e9;for(const e of E){const hh=e.q!==undefined,d=Math.max(0,Math.hypot(e.x-x,e.z-z)-e.r),lim=hh?HN:RN?RN+Math.min(e.h,130)*(touch?.5:1.2):0;
   if(!e.st&&d<lim&&d<bd){bd=d;best=e}else if(e.near&&d>lim+(hh?40:160)){g.remove(e.near);e.near.geometry.dispose();e.near=null;e.st=0}
   if(e.far)e.far.visible=!e.near&&(hh?d<HF:e.h>42||d<FL)}
  if(best&&busy<2&&st.ready){const e=best;e.st=1;busy++;ask(REG+'lm/near'+e.p+'.json',[0],r=>{busy--;if(r.err){e.st=-1;setTimeout(()=>{e.st=0},8000);return}e.near=place(e,r.m);e.near.castShadow=true;e.st=2;if(e.far)e.far.visible=false},e.n)}};

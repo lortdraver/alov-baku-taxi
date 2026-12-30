@@ -38,7 +38,7 @@ return m=>{if(m.size){DP=m.size[2];W=cv.width=Math.max(2,Math.round(m.size[0]*DP
 if(typeof document==='undefined'){let h=null;onmessage=e=>{const m=e.data;if(m.cv){h=loadArt(m.cv,o=>postMessage(o));return}h&&h(m)}}
 else{
  
-window.LOADER=(()=>{const $=i=>document.getElementById(i),box=$('load'),TOTAL=17.8e6,SOFT=.93;let got=0,send=()=>{},ended=false,ready=false,pct=-1,wk=null,PJ=null,lastP=0;const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+window.LOADER=(()=>{const $=i=>document.getElementById(i),box=$('load'),TOTAL=GFXP.total,SOFT=.93;let got=0,send=()=>{},ended=false,ready=false,pct=-1,wk=null,PJ=null,lastP=0;const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const size=()=>send({size:[innerWidth,innerHeight,Math.min(devicePixelRatio||1,innerWidth<700?1.75:1.5)]});
 const say=o=>{if(o.st)$('lst').textContent=o.st;if(o.done)close();if(o.err)console.warn('loader',o.err)};
 const onMain=()=>{const n=$('lcv').cloneNode();$('lcv').replaceWith(n);const h=loadArt(n,say);send=h};
