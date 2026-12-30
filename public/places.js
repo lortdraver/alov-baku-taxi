@@ -10,6 +10,9 @@ const PLACES=(()=>{const B=new Set([3786,7289,2032,2033,2591]);
  check:n=>{on=n===35929;return on},get on(){return on},
  /* houses that never stood on the bus yard at Koroğlu */
  gone:b=>on&&(B.has(b.i)||b.t===5&&b.f<4&&b.x>5742&&b.x<5985&&b.z>-4012&&b.z<-3600&&b.i>10000),
+ /* Rüstəm Rüstəmov by the metro Neftçilər: neft.js hangs the boards there itself */
+ own:(x,z)=>{const dx=x-7400,dz=z+2506,s=dx*.8715-dz*.4904,o=dx*.4904+dz*.8715;return on&&s>118&&s<526&&o>-48&&o<-28},
+ still:(()=>{const l=[],P=(s,o,a)=>l.push([7400+s*.8715+o*.4904,-2506-s*.4904+o*.8715,.5126+a]);/* one between every two trees, so that people keep the kerb and the side of the shops */for(let i=0;i<46;i++){const s=36.4+i*10.5;if([[202,240],[252,298],[352,404],[422,462]].some(q=>s>q[0]&&s<q[1]))P(s,-26.1,Math.PI/2)}/* slantwise before İrşad */for(let s=434,i=0;s<472;s+=3.1,i++)if(i%6!==4)P(s,27.3,.45);return l})(),
  /* a hall of its own stands here: no common red canopy */
  /* everywhere else one simply goes down: a stone parapet round the steps */
  stairs:(bake,bx,x,y,z,r)=>{const s=Math.sin(r),c=Math.cos(r),p=(k,u,v,a,d,h0,h1)=>bake(bx(a,h1-h0,d),k,x+u*c+v*s,y+(h0+h1)/2,z-u*s+v*c,r);p('#d8ccb4',0,-1.5,6,.35,0,1.05);p('#d8ccb4',0,1.5,6,.35,0,1.05);p('#d8ccb4',-2.85,0,.35,3.3,0,1.05);p('#efe6d2',0,-1.5,6.2,.5,1.05,1.15);p('#efe6d2',0,1.5,6.2,.5,1.05,1.15);p('#1d1c1a',-1.6,0,2.4,2.7,.03,.05);for(let i=0;i<7;i++)p(i%2?'#8c8374':'#6b6458',2.6-i*.42,0,.42,2.7,.03,.06-i*.004);p('#9aa0a3',.2,0,5.2,.06,.95,1.02);p('#9aa0a3',2.7,0,.06,.06,0,1);p('#5f666a',-2.85,1.5,.16,.16,1,4.4)},
