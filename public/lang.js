@@ -106,7 +106,7 @@ Sea Breeze, въезд|Sea Breeze girişi|Sea Breeze entrance
 Добавить файлы|Fayl əlavə et|Add files
 Убрать мои|Mənimkiləri sil|Remove mine
 Файлы остаются только на твоём устройстве, другим игрокам они не видны.|Fayllar yalnız sənin cihazında qalır, başqa oyunçular onları görmür.|The files stay on your device only, other players do not see them.
-Стрелки или WASD, пробел для дрифта, E выйти или сесть, F вызвать машину, X починить машину, T радио, H сигнал, G друзья. Пешком: Q поговорить, 1 чётки, 2 нож, 3 семечки, 4 пистолет (мышь стреляет), Shift бег, мышь поворачивает камеру. R если застрял, C камера. Газ с дрифтом с места ставит машину на задние колёса.|Oxlar və ya WASD, drift üçün boşluq, E düş və ya min, F maşını çağır, X maşını təmir et, T radio, H siqnal, G dostlar. Piyada: Q danış, 1 təsbeh, 2 bıçaq, 3 tum, 4 tapança (siçanla atəş), Shift qaçış, siçan kameranı döndərir. İlişmisənsə R, kamera C. Yerindən qaz və drift maşını arxa təkərlərin üstünə qaldırır.|Arrows or WASD, space to drift, E get in or out, F call the car, X repair the car, T radio, H horn, G friends. On foot: Q talk, 1 prayer beads, 2 knife, 3 seeds, 4 pistol (mouse fires), Shift run, mouse turns the camera. R if stuck, C camera. Gas with drift from a standstill lifts the front wheels.
+Стрелки или WASD, пробел для дрифта, E выйти или сесть, F вызвать машину, X починить машину, T радио, H сигнал, J сесть к другу, G друзья. Пешком: Q поговорить, 1 чётки, 2 нож, 3 семечки, 4 пистолет (мышь стреляет), Shift бег, мышь поворачивает камеру. R если застрял, C камера. Газ с дрифтом с места ставит машину на задние колёса.|Oxlar və ya WASD, drift üçün boşluq, E düş və ya min, F maşını çağır, X maşını təmir et, T radio, H siqnal, J dostun yanına min, G dostlar. Piyada: Q danış, 1 təsbeh, 2 bıçaq, 3 tum, 4 tapança (siçanla atəş), Shift qaçış, siçan kameranı döndərir. İlişmisənsə R, kamera C. Yerindən qaz və drift maşını arxa təkərlərin üstünə qaldırır.|Arrows or WASD, space to drift, E get in or out, F call the car, X repair the car, T radio, H horn, J ride with a friend, G friends. On foot: Q talk, 1 prayer beads, 2 knife, 3 seeds, 4 pistol (mouse fires), Shift run, mouse turns the camera. R if stuck, C camera. Gas with drift from a standstill lifts the front wheels.
 Левым пальцем руль, правым газ и тормоз. Держи тормоз, чтобы ехать назад. Кнопка «Выйти» выпускает пешком: слева джойстик, справа бег, экран вращает камеру.|Sol barmaq sükan, sağ barmaq qaz və əyləc. Geri getmək üçün əyləci basılı saxla. «Çıx» düyməsi piyada buraxır: solda coystik, sağda qaçış, ekran kameranı döndərir.|Left thumb steers, right thumb is gas and brake. Hold the brake to reverse. “Get out” lets you walk: joystick on the left, run on the right, drag the screen to turn the camera.
 3D-вид на машину в Баку|Bakıda maşının 3D görünüşü|3D view of the car in Baku
 Карта Баку со станциями метро. Старт выбирается ниже.|Metro stansiyaları ilə Bakı xəritəsi. Başlanğıc aşağıda seçilir.|Map of Baku with metro stations. Choose the start below.
@@ -588,6 +588,10 @@ Claude не ответил. Проверь интернет, войди в ак�
 Ты вышел|Düşdün|You got out
 Попроси остановиться|Xahiş et, saxlasın|Ask the driver to stop
 Сесть к *|Yanına min: *|Ride with *
+Сесть за руль: *|Sükana keç: *|Take the wheel: *
+Сесть в машину к *|Maşınına min: *|Get into the car of *
+Сначала выйди отсюда|Əvvəl buradan çıx|Get out of here first
+Друг не отвечает. Сажусь рядом|Dost cavab vermir. Yanına otururam|Your friend does not answer. Taking the seat beside
 Ты едешь с *|Yol yoldaşın: *|Riding with *
 Связь вернулась|Əlaqə bərpa olundu|Back online
 Сервер заполнен. Попробуй ещё раз через пару минут.|Server doludur. Bir neçə dəqiqədən sonra yenidən yoxla.|The server is full. Try again in a couple of minutes.
