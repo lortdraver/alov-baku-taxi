@@ -29,7 +29,7 @@ const tell=(c,m)=>say(c.ws,JSON.stringify(m)),fin=Number.isFinite,at=c=>{const s
 const lead=()=>{const now=Date.now(),by=new Map();for(const c of all.values())if(c.key!==null&&c.p){const l=by.get(c.key);l?l.push(c):by.set(c.key,[c])}
  for(const l of by.values()){const heads=[],led=new Map(),is=c=>c.head===c.id&&c.has?1:0;
   /* who leads already goes first, then those on a computer: it can keep more people and cars */
-  for(const c of [...l].sort((a,b)=>is(b)-is(a)||b.pc-a.pc)){const s=at(c);if(!s||c.p.z||now-c.seen>1800){c.head=c.id;c.has=0;continue}let b=null,d=1e9;for(const h of heads){const q=dist(at(h),s);if(q<(c.head===h.id?270:170)&&q<d){d=q;b=h}}if(b){c.head=b.id;c.has=0;led.get(b).push(pub(c.id))}else{c.head=c.id;heads.push(c);led.set(c,[])}}
+  for(const c of [...l].sort((a,b)=>is(b)-is(a)||b.pc-a.pc)){const s=at(c);if(!s||c.p.z||now-c.seen>1800){c.head=c.id;c.has=0;continue}let b=null,d=1e9;for(const h of heads){const q=dist(at(h),s);if(q<(c.head===h.id?430:310)&&q<d){d=q;b=h}}if(b){c.head=b.id;c.has=0;led.get(b).push(pub(c.id))}else{c.head=c.id;heads.push(c);led.set(c,[])}}
   for(const c of l){const f=led.get(c)||[];if(led.has(c))c.has=f.length;const m=JSON.stringify({w:c.head===c.id?0:pub(c.head),f});if(m!==c.told){c.told=m;say(c.ws,m)}}
   for(const c of l)if(c.ride&&!riding(c))off(c,'gone')}};
 setInterval(lead,700).unref();
@@ -44,6 +44,6 @@ const PK=new Map(),GONE=9e5;
 const take=(me,q)=>{if(!Array.isArray(q)||!fin(q[0])||!fin(q[1]))return;const now=Date.now(),x=q[0],z=q[1];let l=PK.get(me.key);if(!l)PK.set(me.key,l=[]);for(let i=l.length-1;i>=0;i--)if(now-l[i][2]>GONE)l.splice(i,1);if(l.some(o=>Math.abs(o[0]-x)<1&&Math.abs(o[1]-z)<1))return tell(me,{pk:[x,z],no:1});if(l.length>199)l.shift();l.push([x,z,now]);tell(me,{pk:[x,z],me:1});near(me,JSON.stringify({pk:[x,z]}))};
 /* a deed: something one player did to the shared world. To the one named, or to all within earshot */
 const deed=(me,m)=>{const now=Date.now();if(now-me.et>1000){me.et=now;me.en=0}if(++me.en>40)return;if(m.ride!==undefined)return m.ride===0?off(me):sit(me,m.ride);if(m.pk!==undefined)return take(me,m.pk);if(!Array.isArray(m.e)||typeof m.e[0]!=='string')return;
- const s=JSON.stringify({e:m.e,i:pub(me.id)}),a=at(me);for(const c of all.values()){if(c===me||c.key!==me.key)continue;if(typeof m.to==='string'?pub(c.id)===m.to:!!a&&!!at(c)&&dist(a,at(c))<420)say(c.ws,s)}};
+ const s=JSON.stringify({e:m.e,i:pub(me.id)}),a=at(me);for(const c of all.values()){if(c===me||c.key!==me.key)continue;if(typeof m.to==='string'?pub(c.id)===m.to:!!a&&!!at(c)&&dist(a,at(c))<650)say(c.ws,s)}};
 setInterval(()=>{for(const c of all.values()){if(!c.ws.isAlive){c.ws.terminate();continue}c.ws.isAlive=false;try{c.ws.ping()}catch{}}},20000).unref();
 export default server;

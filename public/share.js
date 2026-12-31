@@ -17,18 +17,19 @@ const idOf=c=>c.nid!==undefined?c.nid:c.bus?216+c.bi:c.man?c.fi:c.k*24+c.slot,RO
 const byId=(k,i)=>k==='f'?folk[i]:k==='b'?buses[i-216]:(CAR[Math.floor(i/24)]||[])[i%24],any=(k,i)=>F?ROW[k].get(i):byId(k,i);
 
 /* ---- the leader tells ---- */
+/* a car lying on its side or roof: how far it is turned over, in 63 steps */const E3=new T.Euler(0,0,0,'YZX'),rollOf=b=>{E3.setFromQuaternion(b.q);return(Math.round(((E3.x%TAU)+TAU)%TAU/TAU*63)%63)<<2};
 const B8=x=>Math.round(((x%TAU)+TAU)%TAU/TAU*256)&255,pack=()=>{const L=[];for(const l of led){const q=NET().P.get(l);if(q)L.push(q)}if(!L.length)return null;const nr=(c,r)=>{for(const q of L)if(Math.abs(c.x-q.x)<r&&Math.abs(c.z-q.z)<r)return true;return false},o=foc(),ox=Math.round(o.x),oz=Math.round(o.z),fit=c=>Math.abs(c.x-ox)<1600&&Math.abs(c.z-oz)<1600;
  const a=cars.filter(c=>c.s&&!c.bus&&!c.pol&&c.x<1e5&&nr(c,430)&&fit(c)),b=buses.filter(c=>c.s&&c.x<1e5&&nr(c,480)&&fit(c)),f=folk.filter(c=>c.s&&c.x<1e5&&nr(c,140)&&fit(c)),k=LIFE.cats.map((c,i)=>[c,i]).filter(([c])=>c.x<1e5&&c.g.visible&&nr(c,80)&&fit(c)),fl=LIFE.flock;
  let n=22+a.length*8+b.length*10+f.length*8+k.length*7;if(n===484)n++;const u=new Uint8Array(n),d=new DataView(u.buffer);u[0]=0x57;u[1]=0x31;u[2]=NP;u[3]=a.length;u[4]=b.length;u[5]=f.length;u[6]=k.length;u[7]=fl&&Math.abs(fl[0]-ox)<1600&&Math.abs(fl[1]-oz)<1600?1:0;d.setInt32(8,ox);d.setInt32(12,oz);if(u[7]){d.setInt16(16,Math.round((fl[0]-ox)*20));d.setInt16(18,Math.round((fl[1]-oz)*20))}let p=22;
  const xz=(x,z)=>{d.setInt16(p,Math.round((x-ox)*20));d.setInt16(p+2,Math.round((z-oz)*20));p+=4},v8=(v,m)=>d.setInt8(p++,clamp(Math.round(v*m),-127,127));
- for(const c of a){u[p++]=c.k*24+c.slot;xz(c.x,c.z);u[p++]=B8(c.h);v8(c.v||0,3);u[p++]=(c.empty?1:0)|(c.dyn?2:0)}
+ for(const c of a){u[p++]=c.k*24+c.slot;xz(c.x,c.z);u[p++]=B8(c.h);v8(c.v||0,3);u[p++]=(c.empty?1:0)|(c.dyn?2:0)|(c.dyn&&c.dyn.B?rollOf(c.dyn.B):0)}
  for(const c of b){u[p++]=216+c.bi;d.setUint16(p,c.l?LINES.indexOf(c.l):65535);p+=2;xz(c.x,c.z);u[p++]=B8(c.h);v8(c.v||0,3);u[p++]=c.empty?1:0}
  for(const c of f){u[p++]=c.fi;xz(c.x+(c.ox||0),c.z+(c.oz||0));u[p++]=B8(c.h);u[p++]=clamp(Math.round((c.v||0)*20),0,255);u[p++]=c.fl?64:c.rx?c.rx.m:c.run>0?65:255}
  for(const [c,i] of k){u[p++]=i;xz(c.x,c.z);u[p++]=B8(c.h);u[p++]=['sit','walk','run','pet','follow'].indexOf(c.st)&7}
  return u};
 
 /* ---- the others draw ---- */
-const NOSEG={bus:1,ax:0,az:0,tx:1,tz:0,l:1,w:3,cls:5},hide=c=>{const k=kindOf(c);if(c.nid!==undefined)ROW[k].delete(c.nid);c.nid=undefined;c.net=null;c.dyn=null;c.loc=0;c.fl=null;if(c.bus)busOff(c);else{c.s=null;c.x=c.z=1e6}};
+const NOSEG={bus:1,ax:0,az:0,tx:1,tz:0,l:1,w:3,cls:5},hide=c=>{const k=kindOf(c);if(c.nid!==undefined)ROW[k].delete(c.nid);c.nid=undefined;c.net=null;c.dyn=null;c.loc=0;c.nr=c.nrs=0;c.fl=null;if(c.bus)busOff(c);else{c.s=null;c.x=c.z=1e6}};
 const seat=(k,i,kd,x,z)=>{let c=ROW[k].get(i);if(c)return c;const free=o=>o&&!o.hold&&o.nid===undefined,pool=k==='f'?folk:k==='b'?buses:CAR[kd]||[],same=k==='f'?folk[i]:byId(k,i);
  if(free(same)&&(k!=='f'||same.fi%NP===kd))c=same;if(!c)for(const o of pool)if(free(o)&&(k!=='f'||o.fi%NP===kd)){c=o;break}
  /* a phone keeps fewer of them than a computer: then the nearest ones are drawn */
@@ -38,7 +39,7 @@ const put=(k,i,kd,x,z,h,v)=>{const c=seat(k,i,kd,x,z);if(!c)return null;const n=
 const read=(l,u)=>{if(l!==head||u.length<22)return;const d=new DataView(u.buffer,u.byteOffset,u.length),np=u[2]||NP,ox=d.getInt32(8),oz=d.getInt32(12),na=u[3],nb=u[4],nf=u[5],nk=u[6];if(u.length<22+na*8+nb*10+nf*8+nk*7||Math.abs(ox)>4e4||Math.abs(oz)>4e4)return;
  if(!F){F=true;for(const c of cars)if(!c.pol&&!c.hold&&!c.net)hide(c);for(const c of folk)hide(c);for(const c of LIFE.cats)c.net=null}heard=performance.now();let p=22;const X=()=>ox+d.getInt16(p)/20,Z=()=>oz+d.getInt16(p+2)/20,A=o=>u[o]/256*TAU;
  LIFE.flock=u[7]?[ox+d.getInt16(16)/20,oz+d.getInt16(18)/20]:null;
- for(let i=0;i<na;i++,p+=8){const id=u[p];p++;const c=put('c',id,Math.floor(id/24),X(),Z(),A(p+4),d.getInt8(p+5)/3);if(c)c.empty=!!(u[p+6]&1);p--}
+ for(let i=0;i<na;i++,p+=8){const id=u[p];p++;const c=put('c',id,Math.floor(id/24),X(),Z(),A(p+4),d.getInt8(p+5)/3);if(c){c.empty=!!(u[p+6]&1);c.nr=(u[p+6]>>2)/63*TAU}p--}
  for(let i=0;i<nb;i++,p+=10){const id=u[p],li=d.getUint16(p+1);p+=3;const c=put('b',id,0,X(),Z(),A(p+4),d.getInt8(p+5)/3);if(c){c.s={bus:1};c.empty=!!(u[p+6]&1);const L=LINES[li]||null;if(c.nl!==li||!c.g.visible){c.nl=li;c.l=L;busDress(c,L)}c.g.visible=true}p-=3}
  for(let i=0;i<nf;i++,p+=8){const id=u[p];p++;const m=u[p+6],c=put('f',id,id%np%NP,X(),Z(),A(p+4),u[p+5]/20);if(c){if(m===64){if(!c.fl&&!(c.fell>performance.now()))fallen(c)}else if(m===65)c.run=.6;else if(m<32){if(!(c.rxL>performance.now()))c.rx={m,t:.7,h:c.net.h,net:1}}else if(c.rx&&c.rx.net)c.rx=null}p--}
  for(let i=0;i<nk;i++,p+=7){const c=LIFE.cats[u[p]];p++;if(c){const n={x:X(),z:Z(),h:A(p+4),at:heard};if(!c.net||Math.hypot(c.x-n.x,c.z-n.z)>8){c.x=n.x;c.z=n.z;c.h=n.h}c.net=n;c.st=['sit','walk','run','pet','follow'][u[p+5]]||'sit'}p--}};
@@ -67,7 +68,7 @@ const DO={
  bm:(l,x,z)=>{if(num(x,-4e4,4e4)!==null&&num(z,-4e4,4e4)!==null)C.TR().boom(x,z)},
  fe:(l,i,x,z)=>{const c=folk[i];if(c&&c.s)C.TR().flee(c,num(x,-4e4,4e4)||0,num(z,-4e4,4e4)||0)},
  rx:(l,i,m,t,h)=>{const c=folk[i];if(c&&c.s&&!c.fl&&num(m,0,31)!==null)c.rx={m:m|0,t:num(t,0,20)||2,h:num(h,-7,7)||0}},
- rm:(l,i,vx,vz,w,nx,nz,v)=>{const c=byId('c',i);if(!c||!c.s)return;const d=CR.wake(c);d.vx+=num(vx,-30,30)||0;d.vz+=num(vz,-30,30)||0;d.w=clamp(d.w+(num(w,-5,5)||0),-4.5,4.5);d.t=0;CR.dmg(c,num(nx,-1,1)||0,num(nz,-1,1)||0,num(v,0,40)||0)},
+ rm:(l,i,vx,vz,w,nx,nz,v)=>{const c=byId('c',i);if(!c||!c.s)return;const d=CR.wake(c);d.vx+=num(vx,-30,30)||0;d.vz+=num(vz,-30,30)||0;d.w=clamp(d.w+(num(w,-5,5)||0),-4.5,4.5);d.t=0;CR.dmg(c,num(nx,-1,1)||0,num(nz,-1,1)||0,num(v,0,40)||0);CR.fling(c,num(nx,-1,1)||0,num(nz,-1,1)||0,num(v,0,40)||0)},
  ps:(l,i)=>{const c=i>=216?buses[i-216]:byId('c',i);if(c)c.push=1.5},
  gs:(l,i)=>{const c=byId('c',i);if(c&&c.s){c.hur=6;c.v=Math.max(c.v||0,6)}},
  pt:(l,i)=>{const c=LIFE.cats[i];if(c&&c.x<1e5){c.st='pet';c.w=3.4}},
