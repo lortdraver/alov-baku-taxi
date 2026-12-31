@@ -11,7 +11,7 @@ const PLACES=(()=>{const B=new Set([3786,7289,2032,2033,2591]);
  /* houses that never stood on the bus yard at Koroğlu */
  gone:b=>on&&(B.has(b.i)||b.t===5&&b.f<4&&b.x>5742&&b.x<5985&&b.z>-4012&&b.z<-3600&&b.i>10000),
  /* Rüstəm Rüstəmov by the metro Neftçilər: neft.js hangs the boards there itself */
- own:(x,z)=>{const dx=x-7400,dz=z+2506,s=dx*.8715-dz*.4904,o=dx*.4904+dz*.8715;return on&&s>118&&s<526&&o>-48&&o<-28},
+ own:(x,z)=>{const dx=x-7400,dz=z+2506,s=dx*.8715-dz*.4904,o=dx*.4904+dz*.8715;return on&&(s>118&&s<526&&o>-48&&o<-28||x>7856&&x<7962&&z>-2934&&z<-2824)},
  still:(()=>{const l=[],P=(s,o,a)=>l.push([7400+s*.8715+o*.4904,-2506-s*.4904+o*.8715,.5126+a]);/* one between every two trees, so that people keep the kerb and the side of the shops */for(let i=0;i<46;i++){const s=36.4+i*10.5;if([[202,240],[252,298],[352,404],[422,462]].some(q=>s>q[0]&&s<q[1]))P(s,-26.1,Math.PI/2)}/* slantwise before İrşad */for(let s=434,i=0;s<472;s+=3.1,i++)if(i%6!==4)P(s,27.3,.45);return l})(),
  /* a hall of its own stands here: no common red canopy */
  /* everywhere else one simply goes down: a stone parapet round the steps */
