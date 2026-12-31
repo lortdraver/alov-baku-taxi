@@ -196,6 +196,12 @@ Sea Breeze, въезд|Sea Breeze girişi|Sea Breeze entrance
 Радио выключено|Radio söndürüldü|Radio off
 Ты уже в машине|Artıq maşındasan|You are already in the car
 Сначала остановись|Əvvəlcə dayan|Stop first
+Машина едет! Нажми ещё раз, чтобы выпрыгнуть|Maşın gedir! Tullanmaq üçün bir də bas|The car is moving! Press again to jump out
+Машина перевернулась. Ставлю на колёса|Maşın aşdı. Təkərlərin üstünə qoyuram|The car rolled over. Putting it back on its wheels
+Вы играете вместе: время и погода теперь общие|Birlikdə oynayırsınız: vaxt və hava indi ortaqdır|You are playing together: time and weather are now shared
+У водителя играет радио. Включи звук, чтобы слышать|Sürücünün radiosu işləyir. Eşitmək üçün səsi aç|The driver's radio is on. Turn the sound on to hear it
+У водителя своя песня с телефона, её слышит только он|Sürücü öz telefonundan mahnı dinləyir, onu yalnız o eşidir|The driver is playing a song of his own, only he can hear it
+Прыжок|Tullan|Jump
 Здесь дверь не открыть|Burada qapı açılmır|No room to open the door here
 Сяду, как только подъедет|Gələn kimi minəcəyəm|I'll get in as soon as it arrives
 Машина далеко. Вызови её|Maşın uzaqdadır. Çağır onu|The car is far away. Call it
