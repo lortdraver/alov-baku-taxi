@@ -402,18 +402,26 @@ def mia(M,W):
     L=max(((a,b,l) for i,a,b,l,an in edges(P) if l>16),key=lambda e:-(e[0][0]+e[1][0]));L=min(((a,b,l) for i,a,b,l,an in edges(P) if l>16),key=lambda e:e[0][0]+e[1][0]);word(M,'MEMİ',L[0],L[1],2.4,.6,30,(30,70,180),.12,.8,.06);M.sol+=[P]
 # ------------------------------------------------ Kontakt across the avenue from Orbita
 def kont(M,W):
-    a,b=W([(7759,-2963.3),(7782.3,-2923.5)]);l=L_(a,b);u=((b[0]-a[0])/l,(b[1]-a[1])/l);n=(u[1],-u[0]);p=lambda s,o:(a[0]+u[0]*s+n[0]*o,a[1]+u[1]*s+n[1]*o);P=orient([p(-8,.3),p(34,.3),p(34,9.8),p(-8,9.8)]);G=(118,114,112);R=(206,24,44);H=9.2;ring(M,P,-3.5,.1,GRAN,(90,90,90));f=[p(-8,9.8),p(34,9.8)]
+    """Kontakt Home: a house of its own on the island between the side road and the avenue; its long face looks at the avenue, its red gate at the way out of the metro"""
+    a,b=W([(7788.0,-2983.8),(7799.8,-2962.9)]);l=L_(a,b);u=((b[0]-a[0])/l,(b[1]-a[1])/l);n=(u[1],-u[0]);p=lambda s,o:(a[0]+u[0]*s+n[0]*o,a[1]+u[1]*s+n[1]*o);P=orient([p(0,0),p(l,0),p(l,-11.4),p(0,-11.4)]);G=(118,114,112);R=(206,24,44);H=9.2;ring(M,P,-3.5,.1,GRAN,(90,90,90));av,gt=p(l/2,0),p(l,-5.7)
     for i,a,b,l,an in edges(P):
-        fr=(L_(a,f[0])+L_(b,f[1])<.3) or (L_(a,f[1])+L_(b,f[0])<.3)
-        if not fr:plain(M,a,b,.1,H-.1,GRC,G);continue
-        A,B=at(a,b,1,-.4),at(a,b,l-1,-.4);wall_glass(M,A,B,.1,3.5,2,3.5,23);[plain(M,at(a,b,s),at(a,b,s+1),.1,H-.1,GRC,G) for s in(0,l-1)];plain(M,a,b,3.6,.6,GRC,G);slab(M,a,b,.3,l-.3,3.5,4.7,0,.7,MET,R)
-        # advertising field, then the long window
-        flip=L_(a,f[1])<.3;X=(lambda s0,s1:(l-s1,l-s0)) if not flip else (lambda s0,s1:(s0,s1));plain(M,a,b,4.7,.5,GRC,G);plain(M,a,b,7.9,H-7.9,GRC,G);s0,s1=X(2,22);board(M,a,b,s0,s1,4.75,8.2,(226,52,56),None,o=.0,d=.25);e0,e1=X(23.5,40.5);p0,p1=at(a,b,e0,-.25),at(a,b,e1,-.25);wall_glass(M,p0,p1,5.2,2.7,1.4,1.35,24)
-        for s in(X(1,2),X(22,23.5),X(40.5,41)):plain(M,at(a,b,s[0]),at(a,b,s[1]),5.2,2.7,GRC,G)
-        slab(M,a,b,0,l,8.2,H+.3,0,1.0,GRC,(134,130,126));word(M,'KONTAKT',a,b,3.78,.68,30,(255,255,255),.72,.5,.08);t=(s0+s1)/2/l;word(M,'KREDİT 0 AZN'.replace('0 AZN',''),a,b,6.9,.7,30,(255,255,255),.27,t,.04)
-        for k,c in enumerate([(236,238,244),(90,100,150),(240,150,60),(60,60,80)]):slab(M,a,b,t*l-3+k*1.5,t*l-1.9+k*1.5,5.2,6.6,.25,.29,MET,c)
+        m=at(a,b,l/2)
+        if L_(m,av)<.5:
+            wall_glass(M,at(a,b,.6,-.4),at(a,b,l-.6,-.4),.1,3.5,2,3.5,23);[plain(M,at(a,b,s),at(a,b,s+.6),.1,H-.1,GRC,G) for s in(0,l-.6)];plain(M,a,b,3.6,1.6,GRC,G);slab(M,a,b,-.3,l+.3,3.5,4.75,0,.8,MET,R);plain(M,a,b,7.9,H-7.9,GRC,G)
+            for k in range(5):s=1+k*(l-2)/4;slab(M,a,b,s-.18,s+.18,.1,3.5,-.4,.1,GRC,(150,146,142))
+            board(M,a,b,.9,11.8,4.8,8.0,(226,52,56),None,o=.0,d=.25);w0,w1=at(a,b,12.6,-.25),at(a,b,l-.6,-.25);wall_glass(M,w0,w1,5.2,2.7,1.4,1.35,24);[plain(M,at(a,b,s0),at(a,b,s1),5.2,2.7,GRC,G) for s0,s1 in((.6,.9),(11.8,12.6))]
+            slab(M,a,b,0,l,8.2,H+.3,0,1.0,GRC,(134,130,126));word(M,'KONTAKT',a,b,3.8,.7,30,(255,255,255),.82,.52,.08);word(M,'KREDİT',a,b,6.9,.62,30,(255,255,255),.27,2.7/l,.04)
+            for k,c in enumerate([(236,238,244),(90,100,150),(240,150,60),(60,60,80)]):slab(M,a,b,5.4+k*1.5,6.5+k*1.5,5.2,6.9,.25,.29,MET,c)
+        elif L_(m,gt)<.5:
+            # the entrance: red frame, sliding doors, a yellow cloth over it
+            plain(M,a,b,.1,H-.1,GRC,G);slab(M,a,b,l*.16,l+.3,3.5,4.75,0,.9,MET,R);slab(M,a,b,l*.2,l*.2+.45,.1,3.5,0,.6,MET,R);slab(M,a,b,l-.5,l-.05,.1,3.5,0,.6,MET,R);wall_glass(M,at(a,b,l*.2+.45,.06),at(a,b,l-.5,.06),.1,3.4,1.5,3.4,23);word(M,'KONTAKT',a,b,3.8,.7,30,(255,255,255),.92,.56,.08)
+            slab(M,a,b,.7,l-.7,5.1,7.9,0,.16,PLAS,(246,204,30));word(M,'SUPER GÜNLƏR',a,b,5.5,.62,30,(200,30,40),.17,.5,.04);word(M,'-70%',a,b,6.5,1.05,30,(30,26,24),.17,.4,.04);slab(M,a,b,.3,l,8.2,H+.3,0,.5,GRC,(134,130,126))
+        else:
+            plain(M,a,b,.1,H-.1,GRC,G)
+            if l>16:
+                for k in range(5):s=2+k*(l-4)/4.6;slab(M,a,b,s,s+2.2,1.0,3.0,0,.06,MET,(60,64,68));slab(M,a,b,s+.6,s+1.5,5.6,6.2,.05,.4,ALU,(222,222,218))
     cap(M,P,H+.05,ROOF,(140,138,134));mould(M,P,[(0,H-.05),(.05,H+.3),(-.3,H+.3),(-.3,H)],GRC,(134,130,126))
-    for s in(4,14,25):q=p(s,4);box(M,q[0],H,q[1],2.6,1.3,2,.5,ALU,(206,208,208))
+    for s in(4,11,18):q=p(s,-6);box(M,q[0],H,q[1],2.6,1.3,2,.5,ALU,(206,208,208))
     M.sol+=[P]
 # ------------------------------------------------ five storeys of the seventies
 def house(M,W,p,seed=1,col=(226,212,184),base=(150,132,108),fl=5):
@@ -571,10 +579,182 @@ S62=[(7484.0,-2832.4),(7500.3,-2803.6),(7549.8,-2831.4),(7533.4,-2860.2),(7522.7
 S214=[(7585.8,-2893.9),(7607.7,-2854.5),(7617.5,-2859.9),(7616.1,-2862.3),(7632.4,-2871.3),(7633.9,-2868.6),(7683.4,-2896.0),(7675.2,-2910.6),(7625.7,-2883.2),(7627.2,-2880.5),(7611.7,-2871.9),(7601.4,-2890.4),(7667.5,-2927.0),(7662.3,-2936.2)]
 sc62=lambda M,W:school(M,W,S62,[(7500.3,-2803.6),(7549.8,-2831.4)],4,(214,222,228),1,True)
 sc214=lambda M,W:school(M,W,S214,[(7585.8,-2893.9),(7662.3,-2936.2)],4,(170,176,180),1,False)
+# ------------------------------------------------ up the hill: the mosque, Start, the towers with the superstore, Xaçapuri Love
+def lathe(M,cx,cz,prof,n,lay,c,pick=None,ph=0):
+    """prof: (radius, height) from the bottom up"""
+    for j,((r0,y0),(r1,y1)) in enumerate(zip(prof,prof[1:])):
+        for k in range(n):
+            a,b=2*pi*k/n+ph,2*pi*(k+1)/n+ph;q=pick(k,j) if pick else c;v=lambda t,r,y:(cx+cos(t)*r,y,cz+sin(t)*r)
+            if r1<.01:M.poly([v(b,r0,y0),v(a,r0,y0),v(a,r1,y1)],lay,q)
+            else:M.quad(v(b,r0,y0),v(a,r0,y0),v(a,r1,y1),v(b,r1,y1),lay,q)
+def ogive(M,a,b,s0,s1,y0,y1,o,lay,c):
+    """a flat pointed arch on the wall a-b"""
+    m=(s0+s1)/2;r=(s1-s0)/2;h=y1-y0;up=min(r*1.25,h*.6);L=[(s0,y0),(s1,y0),(s1,y1-up)]+[(m+r*(1-t)**.62,y1-up+up*t) for t in((.25,.5,.75) if not M.lod else (.5,))]+[(m,y1)]+[(m-r*(1-t)**.62,y1-up+up*t) for t in((.75,.5,.25) if not M.lod else (.5,))]+[(s0,y1-up)]
+    M.poly([(lambda p:(p[0],y,p[1]))(at(a,b,s,o)) for s,y in L],lay,c)
+def mescid(M,W):
+    S=(236,206,150);D=(212,180,124);DK=(60,62,62);TQ=(24,120,136);BL=(44,86,150);GD=(214,170,96);LT=(196,226,220)
+    P=orient(W([(8521.8,-3262.8),(8524.1,-3250.1),(8517.9,-3249.2),(8522.9,-3229.2),(8525.7,-3229.2),(8539.8,-3192.0),(8577.7,-3202.6),(8564.3,-3226.7),(8574.1,-3233.8),(8572.8,-3236.0),(8573.4,-3240.4),(8572.2,-3242.2),(8540.4,-3263.6)]))
+    F0,F1=W([(8539.8,-3192.0),(8577.7,-3202.6)]);H=5.5;ring(M,P,-4.5,.35,GRAN,(150,138,120))
+    # the row of shops along the street, a stone order between the windows
+    def shop(k):
+        def f(Q):
+            w=5.6;hole(Q,w,H-.35,.75,w-.75,.0,3.5,ASH,S,.35);glass(Q,.75,w-.75,.0,3.5,-.35,24 if k else 23,3,2)
+            if k==2:Q.quad((.75,0,-.3),(w-.75,0,-.3),(w-.75,3.5,-.3),(.75,3.5,-.3),MET,(74,78,80));[lbox(Q,.75,w-.75,.2+i*.3,.24+i*.3,-.3,-.27,MET,(50,54,56),'f') for i in range(0 if M.lod else 11)]
+            lbox(Q,0,.55,0,4.5,0,.32,ASH,S);lbox(Q,w-.55,w,0,4.5,0,.32,ASH,S);lbox(Q,-.02,.62,3.6,3.95,0,.45,ASH,D);lbox(Q,w-.62,w+.02,3.6,3.95,0,.45,ASH,D)
+            lbox(Q,.75,w-.75,3.55,4.3,0,.16,MET,(36,44,42) if k!=1 else (22,70,58))
+        return M.mod(('msh',k),f)
+    def side(Q):
+        w=4.6;hole(Q,w,H-.35,1.3,w-1.3,1.0,3.4,ASH,S,.25,0,M.lod);glass(Q,1.3,w-1.3,1.0,3.4,-.25,22);lbox(Q,0,.3,0,H-.35,0,.14,ASH,D,'fl')
+    for i,a,b,l,an in edges(P):
+        fr=min(L_(a,F0)+L_(b,F1),L_(a,F1)+L_(b,F0))<.3
+        if fr:
+            n=row(M,a,b,.35,5.6,lambda i,n:shop(1 if i==n//2 else 2 if i%3==0 else 0));w=l/n;word(M,'HİRA',a,b,4.02,.42,30,(120,220,170),.2,(n//2+.5)/n,.04)
+            slab(M,a,b,-.3,l+.3,H-.3,H,0,.55,ASH,D);slab(M,a,b,-.4,l+.4,H,H+.18,-.4,.75,ASH,S)
+        elif l>8:row(M,a,b,.35,4.6,lambda i,n:M.mod('mss',side))
+        else:plain(M,a,b,.35,H-.35,ASH,S)
+    mould(M,P,[(0,H-.1),(.2,H),(.2,H+.75),(-.3,H+.75),(-.3,H)],ASH,S);cap(M,offset(P,-.25),H+.02,GRC,(196,188,172))
+    # the house of prayer
+    A=.06;c=W([(8539.6,-3237)])[0];ca,sa=cos(A),sin(A);loc=lambda u,v:(c[0]+u*ca+v*sa,c[1]-u*sa+v*ca);B=rect(c[0],c[1],25,25,A);Z=11.2;ring(M,B,H,Z,ASH,S)
+    for i,a,b,l,an in edges(B):
+        slab(M,a,b,-.1,l+.1,Z-1.0,Z-.75,0,.22,ASH,D);slab(M,a,b,-.4,l+.4,Z-.2,Z+.15,-.3,.55,ASH,D)
+        for k in range(3):
+            m=l/2+(k-1)*4.6;slab(M,a,b,m-1.75,m+1.75,H+.7,Z-1.2,0,.16,ASH,D);slab(M,a,b,m-1.5,m+1.5,H+.95,Z-1.4,.16,.2,PLAS,BL);ogive(M,a,b,m-1.15,m+1.15,H+1.0,Z-1.65,.22,PLAS,TQ)
+            if not M.lod:
+                ogive(M,a,b,m-.72,m+.72,H+1.05,Z-2.2,.24,PLAS,LT);ogive(M,a,b,m-.5,m+.5,H+1.1,Z-2.6,.26,20,(120,150,170))
+                for q in range(6):x=m-1.38+q*.55;slab(M,a,b,x,x+.2,Z-1.62,Z-1.46,.2,.23,PLAS,GD)
+        for s in(.9,5.2,l-5.2,l-.9):slab(M,a,b,s-.35,s+.35,H,Z-.75,0,.28,ASH,S)
+        # stepped crown over the middle with an oval of blue
+        slab(M,a,b,l/2-4.6,l/2+4.6,Z+.15,Z+1.5,-1.2,.2,ASH,S);slab(M,a,b,l/2-4.9,l/2+4.9,Z+1.5,Z+1.75,-1.4,.4,ASH,D);n=8 if M.lod else 16;q0=[(lambda p,y:(p[0],y,p[1]))(at(a,b,l/2+cos(2*pi*k/n)*1.5,.24),Z+.85+sin(2*pi*k/n)*.42) for k in range(n)];M.poly(q0,PLAS,BL)
+    cap(M,B,Z+.05,GRC,(200,186,158));N=16 if M.lod else 48;ph=A
+    lathe(M,*c,[(10.6,Z),(10.6,Z+.5),(10.2,Z+.6),(10.2,Z+2.6),(10.7,Z+2.8),(10.7,Z+3.1),(10.0,Z+3.2)],8 if M.lod else 32,ASH,S)
+    if not M.lod:
+        for k in range(24):
+            t=2*pi*k/24;p=(c[0]+cos(t)*10.22,c[1]+sin(t)*10.22);an=atan2(cos(t),sin(t));m=M.mod('drw',lambda Q:(Q.poly([(-.55,0,.03),(.55,0,.03),(.55,1.1,.03),(0,1.6,.03),(-.55,1.1,.03)],20,W3),lbox(Q,-.75,-.58,-.1,1.7,0,.12,ASH,D,'fl')));M.put(m,p[0],Z+.75,p[1],an)
+    R=9.9;y0=Z+3.15;hh=9.0;prof=[(R*cos(t)**.92 if t<1.45 else .5,y0+hh*sin(t)) for t in [k*1.5/(6 if M.lod else 14) for k in range((6 if M.lod else 14)+1)]];J=len(prof)-1
+    def skin(k,j):
+        u=k%(N//8)/(N//8);f=j/J
+        if f<.08 or .5<f<.56:return GD if k%2 else TQ
+        if .12<=f<.5 and .16<=u<.84:return LT if .24<f<.36 and .3<u<.7 else (32,134,148) if j%2 else TQ
+        if f>.86:return (150,170,164)
+        return (222,180,106) if j%2 else (214,172,98)
+    lathe(M,*c,prof,N,PLAS,S,skin,ph);t=prof[-1];lathe(M,*c,[(t[0],t[1]),(1.0,t[1]+.1),(.35,t[1]+.9),(.12,t[1]+1.6),(.42,t[1]+1.95),(.1,t[1]+2.3),(.28,t[1]+2.7),(.05,t[1]+3.0),(.0,t[1]+4.2)],6 if M.lod else 10,MET,(206,190,140))
+    # two tall minarets on the street side
+    for u in(-9.2,9.2):
+        x,z=loc(u,11.6);n=8;e=pi/8;lathe(M,x,z,[(2.35,H-.2),(2.35,H+1.1),(2.05,H+1.3),(2.05,15.2),(2.3,15.5),(2.8,16.2),(3.0,16.4),(3.0,17.4),(2.86,17.4),(2.86,16.5),(1.6,16.5)],n,ASH,S,None,e)
+        for k in range(8):
+            t=2*pi*k/8;q=2.05*cos(pi/8);p=(x+cos(t)*q,z+sin(t)*q);w=2.05*sin(pi/8);a=(p[0]+sin(t)*w,p[1]-cos(t)*w);b=(p[0]-sin(t)*w,p[1]+cos(t)*w);a,b=(a,b) if (-(b[1]-a[1])*cos(t)+(b[0]-a[0])*sin(t))>0 else (b,a);l=L_(a,b);ogive(M,a,b,.2,l-.2,10.2,14.6,.04,PLAS,D)
+            if not M.lod:ogive(M,a,b,.36,l-.36,10.4,14.2,.07,PLAS,BL if k%2 else TQ);ogive(M,a,b,.55,l-.55,10.5,13.4,.09,PLAS,S);slab(M,a,b,.1,l-.1,14.75,15.0,0,.06,PLAS,TQ)
+        n=8 if M.lod else 16;lathe(M,x,z,[(1.6,16.5),(1.5,26.4),(1.66,26.5),(1.66,27.0),(1.52,27.1),(1.52,27.7),(1.75,28.0),(2.15,28.7),(2.35,28.9),(2.35,29.9),(2.24,29.9),(2.24,29.0),(1.0,29.0)],n,ASH,S,lambda k,j:TQ if j==4 else D if j in(2,7) else S)
+        lathe(M,x,z,[(.95,29),(.95,32.2),(1.25,32.4),(1.25,32.7),(1.05,32.8)],8,ASH,S,lambda k,j:(90,84,70) if j==0 and k%2 else S);lathe(M,x,z,[(1.05,32.8),(1.2,33.3),(1.0,34.1),(.55,34.8),(.12,35.3),(.26,35.7),(.05,36.1),(0,37.0)],8 if M.lod else 12,PLAS,(196,150,78))
+    M.sol+=[P]
+def start(M,W):
+    C=(228,214,186);GY=(166,170,170);P=orient(W([(8502.0,-3213.4),(8522.4,-3220.4),(8532.1,-3189.6),(8511.9,-3183.0)]));Q0=orient(W([(8483.6,-3207.2),(8502.0,-3213.4),(8511.9,-3183.0),(8491.4,-3176.4)]));f0,f1,g0=W([(8511.9,-3183.0),(8532.1,-3189.6),(8491.4,-3176.4)]);H=21;h=11.6
+    ring(M,P,-4.5,0,GRAN,(120,116,108));ring(M,Q0,-4.5,0,GRAN,(120,116,108))
+    for i,a,b,l,an in edges(P):
+        fr=min(L_(a,f0)+L_(b,f1),L_(a,f1)+L_(b,f0))<.3;plain(M,a,b,0,H,PLAS,C)
+        if fr:
+            # grey sheets, two long ribbons, the name above
+            for k in range(6):
+                for j in range(4):
+                    s0=.6+k*2.6;y=6.4+j*2.05;slab(M,a,b,s0+.03,s0+2.57,y+.03,y+2.02,0,.35,ALU,(176,180,180) if (k+j)%4 else (156,160,160))
+            wall_glass(M,at(a,b,.6,.08),at(a,b,16.2,.08),4.5,1.7,1.5,1.7,24);wall_glass(M,at(a,b,.6,.08),at(a,b,16.2,.08),.2,3.4,2,1.7,23);slab(M,a,b,.4,16.4,3.7,4.4,0,.5,ALU,(190,192,190))
+            word(M,'START',a,b,17.3,2.0,30,(206,30,70),.25,.42,.2);word(M,'İDMAN VƏ ƏYLƏNCƏ KOMPLEKSİ',a,b,15.7,.78,30,(30,50,130),.25,.5,.12)
+        elif not M.lod:
+            for s in(l*.3,l*.7):slab(M,a,b,s-.7,s+.7,9,9.8,0,.06,MET,(70,70,66))
+    mould(M,P,[(0,H-.3),(.25,H-.2),(.25,H+.35),(-.35,H+.35),(-.35,H)],CONC,(210,200,176));cap(M,offset(P,-.3),H+.02,ROOF,(226,216,190))
+    for i,a,b,l,an in edges(Q0):
+        fr=min(L_(a,f0)+L_(b,g0),L_(a,g0)+L_(b,f0))<.3
+        if not fr:plain(M,a,b,0,h,PLAS,(222,214,198));continue
+        plain(M,a,b,0,h,ALU,(206,208,204))
+        for y in(.3,4.4,7.9):wall_glass(M,at(a,b,.6,.06),at(a,b,l-.6,.06),y,2.6,1.6,2.6,24)
+        for k in range(8):s=.4+k*(l-.8)/7;slab(M,a,b,s-.09,s+.09,0,h,0,.25,ALU,(226,226,222))
+        # the red and black trestle in the corner
+        t=l-.2 if L_(b,f0)<L_(a,f0) else .2;sg=-1 if t>1 else 1
+        for o in(1.2,3.0):
+            for u in(0,3.4):p=at(a,b,t+sg*u,o);box(M,p[0],-1,p[1],.24,h+3.6,.24,an,MET,(120,28,26) if u else (40,34,34))
+        for k in range(6):
+            y=1+k*2.2;p=at(a,b,t+sg*1.7,3.0);box(M,p[0],y,p[1],3.4,.14,.14,an,MET,(120,28,26));e0,e1=at(a,b,t,3.0),at(a,b,t+sg*3.4,3.0);(e0,e1)=(e1,e0) if k%2 else (e0,e1);M.quad((e0[0],y,e0[1]),(e1[0],y+2.2,e1[1]),(e1[0],y+2.38,e1[1]),(e0[0],y+.18,e0[1]),MET,(60,34,32));M.quad((e1[0],y+2.2,e1[1]),(e0[0],y,e0[1]),(e0[0],y+.18,e0[1]),(e1[0],y+2.38,e1[1]),MET,(60,34,32))
+    mould(M,Q0,[(0,h-.1),(.2,h),(.2,h+.4),(-.3,h+.4),(-.3,h)],ALU,(200,200,196));cap(M,offset(Q0,-.25),h+.02,ROOF,(224,222,214))
+    for s,d in((.75,3.5),(.8,2.6),(.7,4.4)):p=(P[0][0]*(1-s)+P[2][0]*s+d,P[0][1]*(1-s)+P[2][1]*s);box(M,p[0],H,p[1],.12,5.2,.12,0,MET,(90,92,94));box(M,p[0],H+3,p[1],.4,1.7,.2,.4,ALU,(226,226,222))
+    M.sol+=[P,Q0]
+def tower(M,W,p,fl,podium=None,al=None,seed=5):
+    """sand-coloured flats with brick-red stripes, a band of shops in the foot"""
+    P=orient(W(p));r=random.Random(seed);S=(232,206,152);RD=(158,62,46);D=(212,186,136);g=5.2;fh=3.0;w=3.3;H=g+fl*fh;ring(M,P,-4.5,0,GRAN,(130,122,110))
+    def win(k):
+        c=RD if k in(3,5) else S;ww=1.15 if k in(3,5) else 1.6
+        def f(Q):
+            if M.lod or k>3:Q.quad((0,0,0),(w,0,0),(w,fh,0),(0,fh,0),PLAS,c);glass(Q,(w-ww)/2,(w+ww)/2,.85,2.4,.03,22,2,1);return
+            s0,s1=(w-ww)/2,(w+ww)/2;hole(Q,w,fh,s0,s1,.85,2.4,PLAS,c,.2);glass(Q,s0,s1,.85,2.4,-.2,22,2,1)
+            if not M.lod:
+                frame(Q,s0,s1,.85,2.4,-.15,(240,240,236),(.5,),(),.06);lbox(Q,s0-.1,s1+.1,.76,.85,0,.1,PLAS,D)
+                if k==1:lbox(Q,s1+.06,min(w-.05,s1+.72),1.0,1.5,.05,.36,ALU,(232,232,228))
+                if k==3:lbox(Q,0,w,-.05,.05,0,.05,PLAS,(236,216,176),'f')
+        return M.mod(('tw',k),f)
+    def bal(k):
+        def f(Q):
+            o=1.2;s0,s1=.12,w-.12
+            if M.lod or k>3:
+                k_=k%4;Q.quad((0,0,0),(w,0,0),(w,fh,0),(0,fh,0),PLAS,S);lbox(Q,s0,s1,-.15,1.0,0,o,PLAS,S if k_ else D,'flt')
+                if k_==2:glass(Q,s0,s1,1.0,2.6,o-.05,21,3,1);lbox(Q,s0,s1,2.55,2.7,0,o,MET,(236,234,228),'fb')
+                else:glass(Q,.5,w-.5,.9,2.4,.03,22,2,1)
+                return
+            hole(Q,w,fh,.5,w-.5,.1,2.4,PLAS,S,.2);glass(Q,.5,w-.5,.1,2.4,-.2,22,2,1);lbox(Q,s0,s1,-.15,1.0,0,o,PLAS,S if k else D,'fltb')
+            if k==2:
+                glass(Q,s0+.05,s1-.05,1.0,2.55,o-.03,21,3,1);lbox(Q,s0,s1,2.55,2.7,0,o+.05,MET,(236,234,228),'fltb')
+                if not M.lod:frame(Q,s0+.05,s1-.05,1.0,2.55,o,(238,238,234),(.33,.66),(),.06)
+        return M.mod(('tb',k),f)
+    def foot(k):
+        def f(Q):hole(Q,w,g,.3,w-.3,.3,3.5,PLAS,(206,200,190),.3);glass(Q,.3,w-.3,.3,3.5,-.3,23 if k else 24,2,1)
+        return M.mod(('tf',k),f)
+    for i,a,b,l,an in edges(P):
+        n=max(1,round(l/w));pl_=['r' if k%6==0 or (k==n-1 and n>4) else 'b' if k%3==1 else 'w' for k in range(n)]
+        if n<3:pl_=['w']*n
+        yd=4 if podium and not any(L_(a,u)+L_(b,v)<.3 or L_(a,v)+L_(b,u)<.3 for u,v in zip(W(podium),W(podium)[1:])) else 0
+        row(M,a,b,0,w,lambda k,n:foot((k+i)%3))
+        for f in range(fl):row(M,a,b,g+f*fh,w,lambda k,n:win(5 if yd else 3) if pl_[k]=='r' else bal(r.choice([0,1,1,2,2])+yd) if pl_[k]=='b' and f>0 else win(4 if yd else r.choice([0,0,1])))
+    mould(M,P,[(0,H-.1),(.45,H),(.45,H+.5),(-.35,H+.5),(-.35,H)],PLAS,D);cap(M,offset(P,-.3),H+.02,CLAY,(206,96,66))
+    cx,cz=sum(q[0] for q in P)/len(P),sum(q[1] for q in P)/len(P)
+    if podium:
+        # the white wave with its long blue glass, two floors high
+        q=W(podium);o0=3.2;WH=(236,234,226);h0,h1=4.0,8.6
+        for a,b in zip(q,q[1:]):
+            l=L_(a,b);s=1 if (lambda p:(p[0]-cx)**2+(p[1]-cz)**2)(at(a,b,l/2,4))>(lambda p:(p[0]-cx)**2+(p[1]-cz)**2)(at(a,b,l/2,-4)) else -1
+            if s<0:a,b=b,a
+            A,B_=at(a,b,-(o0 if l<60 else 0),o0),at(a,b,l+(0 if l<60 else o0),o0);ll=L_(A,B_);wall_glass(M,A,B_,0,3.4,2.2,3.4,23);slab(M,A,B_,0,ll,3.3,h0,-.2,.55,ALU,WH);wall_glass(M,A,B_,h0,h1-h0,1.9,2.3,20);slab(M,A,B_,-.4,ll+.4,h1,h1+1.0,-3.4,.8,ALU,WH);slab(M,A,B_,0,ll,-4,.02,-.1,.1,GRAN,(120,118,112))
+            for k in range(int(ll/6.6)+1):s=min(ll-.2,k*6.6+.1);slab(M,A,B_,s-.16,s+.16,0,h0,0,.3,ALU,(150,152,152))
+            if l<60:
+                m=ll*.46;slab(M,A,B_,m-4.6,m+4.6,2.9,6.9,.3,1.5,ALU,(74,78,82));slab(M,A,B_,m-4.1,m+4.1,3.4,6.5,1.5,1.56,MET,(244,246,244));word(M,'ARAZ',A,B_,4.9,1.25,30,(60,170,60),1.58,m/ll,.08);word(M,'SUPERSTORE',A,B_,3.95,.6,30,(236,110,36),1.58,m/ll,.06);slab(M,A,B_,m-3.7,m+3.7,3.6,3.72,1.56,1.6,MET,(236,110,36))
+            else:
+                for t,x,c,qc in((.12,'MEYVƏ BAZAR',(250,250,244),(210,40,40)),(.24,'APTEK',(28,140,80),(255,255,255)),(.38,'NİŞANTAŞI',(40,34,30),(240,214,150)),(.54,'AZZA',(150,30,34),(255,255,255)),(.7,'AVTO MEGA',(30,50,110),(255,255,255)),(.86,'KAFE',(60,120,50),(255,255,255))):board(M,A,B_,ll*t-4,ll*t+4,3.0,4.1,c,x,qc,.62,.55)
+    if al:
+        a,b=W(al);l=L_(a,b);s=(lambda p:(p[0]-cx)**2+(p[1]-cz)**2)(at(a,b,l/2,4))>(lambda p:(p[0]-cx)**2+(p[1]-cz)**2)(at(a,b,l/2,-4));a,b=(a,b) if s else (b,a);PK=(226,20,70);slab(M,a,b,.2,l-.2,3.5,4.6,0,.5,PLAS,(232,222,200))
+        for k in range(int(l/3.3)+1):x=min(l-.5,k*3.3);slab(M,a,b,x,x+.45,0,3.5,0,.18,MET,PK)
+        for x in(l*.2,l*.75):slab(M,a,b,x-.9,x+.9,4.0,5.6,.3,.65,MET,PK);word(M,'AL',a,b,4.45,.75,30,(255,255,255),.66,x/l,.04)
+    for k in range(2):box(M,cx+k*6-3,H,cz,4,2.6,4,.5,PLAS,D)
+    M.sol+=[P]
+E25=[(8376.7,-3254.7),(8436.2,-3147.5),(8483.0,-3173.4),(8473.8,-3189.9),(8444.7,-3173.9),(8402.4,-3250.0),(8436.5,-3268.8),(8453.4,-3238.4),(8469.7,-3247.4),(8444.7,-3292.3)]
+ev25=lambda M,W:tower(M,W,E25,14,[(8376.7,-3254.7),(8436.2,-3147.5),(8483.0,-3173.4)])
+evA=lambda M,W:tower(M,W,[(8392.6,-3286.3),(8383.5,-3302.0),(8371.0,-3294.8),(8365.9,-3303.5),(8347.6,-3292.9),(8361.9,-3268.5)],12,None,[(8392.6,-3286.3),(8361.9,-3268.5)],7)
+evB=lambda M,W:tower(M,W,[(8406.5,-3292.6),(8437.0,-3310.0),(8421.7,-3336.6),(8403.4,-3326.1),(8409.2,-3316.0),(8397.1,-3309.0)],12,None,None,9)
+def xaca(M,W):
+    """a low house of brown stone on the corner, its tall end towards the crossing"""
+    T=(206,172,136);D=(176,142,108);c=(7379.9,-2544.4);e=(.8715,-.4904);n=(.4904,.8715);p=lambda s,o:(c[0]+e[0]*s+n[0]*o,c[1]+e[1]*s+n[1]*o)
+    A=orient(W([p(-7.5,-3.6),p(2.4,-3.6),p(2.4,3.6),p(-7.5,3.6)]));B=orient(W([p(2.4,-4.2),p(7.6,-4.2),p(7.6,4.2),p(2.4,4.2)]));h=3.9;H=5.3
+    for P,z in((A,h),(B,H)):
+        ring(M,P,-3,.45,TRAV,D);ring(M,P,.45,z-.75,TRAV,T);ring(M,P,z-.75,z,ASH,(186,158,128));mould(M,P,[(0,z-.8),(.1,z-.75),(.1,z-.66),(0,z-.62)],ASH,D);mould(M,P,[(0,z-.05),(.18,z),(.18,z+.16),(-.3,z+.16),(-.3,z-.1)],ASH,D);cap(M,offset(P,-.25),z-.05,ROOF,(150,140,124))
+    f0,f1=W([p(-7.5,3.6),p(2.4,3.6)])
+    for s in(1.4,4.4,7.4):
+        slab(M,f0,f1,s-.9,s+.9,1.1,2.7,0,.05,MET,(70,52,40));wall_glass(M,at(f0,f1,s-.78,.07),at(f0,f1,s+.78,.07),1.2,1.4,.78,1.4,24);q=lambda u,o,y:(lambda k:(k[0],y,k[1]))(at(f0,f1,u,o));v=[q(s-1,1.0,2.35),q(s+1,1.0,2.35),q(s+1,.03,3.0),q(s-1,.03,3.0)];M.quad(*v,PLAS,(176,40,34));M.quad(v[1],v[0],v[3],v[2],PLAS,(150,32,28))
+    b0,b1,b2=W([p(2.4,4.2),p(7.6,4.2),p(7.6,-4.2)])
+    for a,b in((b0,b1),(b1,b2)):
+        l=L_(a,b);m=l*.45;word(M,'XAÇAPURİ',a,b,4.0,.5,30,(246,244,238),.04,.5,.07);word(M,'LOVE',a,b,3.4,.42,30,(246,244,238),.04,.5,.07)
+        for s in(l*.22,l*.78):slab(M,a,b,s-.09,s+.09,2.3,2.7,0,.2,MET,(60,50,44))
+    slab(M,b1,b2,5.6,7.0,.1,2.5,0,.08,MET,(66,48,38));M.sol+=[A,B]
 HS={'rr191':([(7794.6,-2779.6),(7800.3,-2768.9),(7841.4,-2790.7),(7833.6,-2801.5)],17519,3,(226,204,184)),'rr175':([(7741.7,-2753.2),(7748.4,-2741.5),(7787.8,-2763.7),(7781.2,-2775.5)],16239,5,(222,206,176)),
  'rr167':([(7679.7,-2718.8),(7686,-2707.2),(7740,-2736.7),(7733.6,-2748.3)],16138,7,(232,220,194)),'rr132':([(7634,-2727.1),(7655.2,-2686.8),(7669.3,-2694.2),(7648.1,-2734.5)],16210,11,(234,222,192)),
  'rr155':([(7593.6,-2669.4),(7599.6,-2658.7),(7638.8,-2680.3),(7632.8,-2691.1)],16225,13,(224,204,180)),'rr139':([(7483.9, -2607.9), (7491.1, -2594.8), (7539.0, -2621.2), (7531.8, -2634.3)],16169,17,(230,214,186))}
-SPEC={'orbita':(orbita,7826,-3040,[]),'lcw':(lcw,7884,-2896,[17859]),'mcdhouse':(mcd,7948,-2837,[16283]),'newyorker':(nyk,7933,-2862,[17857]),'neftc':(ntm,7882,-2725,[16998]),'kfcrow':(kfc,7880,-2966,[]),'miamoda':(mia,7916,-2904,[17858]),'kontakt':(kont,7775,-2948,[]),'rahat':(rahat,7900,-2692,[15870]),'pav5':(pav,7937,-2684,[16964]),'row5':(two,7926,-2725,[]),'sc62':(sc62,7517,-2832,[16127]),'sc214':(sc214,7634,-2894,[17556]),'khaz':(khaz,7390,-2586,[17905]),'khaz2':(khaz2,7404,-2611,[17904])}
+SPEC={'orbita':(orbita,7826,-3040,[]),'lcw':(lcw,7884,-2896,[17859]),'mcdhouse':(mcd,7948,-2837,[16283]),'newyorker':(nyk,7933,-2862,[17857]),'neftc':(ntm,7882,-2725,[16998]),'kfcrow':(kfc,7880,-2966,[]),'miamoda':(mia,7916,-2904,[17858]),'kontakt':(kont,7789,-2971,[]),'rahat':(rahat,7900,-2692,[15870]),'pav5':(pav,7937,-2684,[16964]),'row5':(two,7926,-2725,[]),'sc62':(sc62,7517,-2832,[16127]),'sc214':(sc214,7634,-2894,[17556]),'khaz':(khaz,7390,-2586,[17905]),'khaz2':(khaz2,7404,-2611,[17904]),
+ 'mescid':(mescid,8546,-3230,[15855]),'start':(start,8508,-3198,[]),'ev25':(ev25,8430,-3220,[16995]),'evA':(evA,8370,-3288,[16835]),'evB':(evB,8416,-3314,[16833]),'xaca':(xaca,7384,-2546,[])}
 def make(n,lod):
     if n in SPEC:
         f,x,z,_=SPEC[n];M=Model(n,x,z,lod);f(M,lambda p:[(a-x,b-z) for a,b in p]);return M
