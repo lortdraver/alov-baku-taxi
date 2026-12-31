@@ -651,12 +651,14 @@ def pip(p,P):
     return k
 T_=lambda nx,nz:atan2(nx,nz)
 # name: builder, x, z, turn (front looks along (sin,cos)), houses of the map that go away
-SPEC={'bravo':(bravo,5440.7,-3696,T_(-.565,-.825),[7738]),'may28':(may28,-100.9,560.8,.362,[]),'mkor':(pyramid,5766,-3982,0,[]),'melm':(elm,-2920,1092,1.67,[]),'mici':(ici,-1572,2103,None,[]),
- 'mniz':(nizami,-1705,572,T_(.47,.88),[]),'mxet':(xetai,1857.5,184,T_(.12,.99),[]),'mnoy':(noy8,-2550.5,-1957.8,T_(-.58,.81),[]),
+SPEC={'bravo':(bravo,5440.7,-3696,T_(-.565,-.825),[7738]),'may28':(may28,-100.9,560.8,.362,[]),'mkor':(pyramid,5768,-3982,0,[]),'melm':(elm,-2920,1092,1.67,[]),'mici':(ici,-1585.2,2107.7,.3,[]),
+ 'mniz':(nizami,-1722.5,591.5,T_(.95,-.3),[10165]),'mxet':(xetai,1857.5,184,T_(.12,.99),[]),'mnoy':(noy8,-2548.5,-1957.8,T_(-.58,.81)+.12,[]),
  'asan1':(asan1,-1278,-1536,T_(-.295,-.955),[9010]),'asan2':(asan2,2432.6,569,T_(.179,.984),[443]),'asan3':(asan3,-3894,668,T_(.993,-.117),[4310]),'asan4':(asan4,10094,-4022,T_(-.36,-.93),[]),
  'asan5':(asan5,4936.7,-3640,T_(.516,.857),[3792,3794,3796]),'asan6':(asan6,8979.5,754,T_(1,0),[17893]),'asan7':(asan7,496,-3160,0,[])}
 def make(n,lod):
     f,x,z,a,_=SPEC[n];M=Model(n,x,z,lod);f(M)
+    if n=='mniz':  # the lot on the square is 22 m wide
+        k=.76;M.P=[(p[0]*k,p[1],p[2]) for p in M.P];M.inst=[(q[0],q[1]*k,*q[2:5],q[5]*(k if abs(sin(q[4]))<.5 else 1),*q[6:]) for q in M.inst];M.sol=[[(p[0]*k,p[1]) for p in q] for q in M.sol]
     if a:
         F=M;M=Model(n,x,z,lod);graft(M,F,0,0,0,a)
     return M
