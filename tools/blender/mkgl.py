@@ -36,7 +36,7 @@ def inside(p,r):
         if (a[1]>p[1])!=(b[1]>p[1]) and p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0]:k=not k
     return k
 G={}
-for ch in sorted(set("ORBİTA LC WAIKIKI McDonald's NEFTÇİLƏR TİCARƏT MƏRKƏZİ NEW YORKER KFC MIAMED QIZIL LOMBARD VTB BANK")):
+for ch in sorted(set("ABCDEFGHIJKLMNOPQRSTUVWXYZÇƏĞİÖŞÜ acdlnos'+-0123456789")):
     ad=gs[cm[ord(ch)]].width/em;R=cont(ch) if ch!=' ' else [];V=[];T=[];E=[]
     out=[r for r in R if sum(inside(r[0],q) for q in R if q is not r)%2==0]
     import itertools

@@ -22,10 +22,11 @@ const up=(b,a,c,d,e,k)=>{const w=(c[2]-a[2])*(e[0]-a[0])-(c[0]-a[0])*(e[2]-a[2])
 const TH=1.7,CLR=3.3,CO='#cfcdc6',CO2='#aeaba2',WALL='#c0b49a',RAIL='#7f878a';
  
 const nrm=(s,v)=>{const l=ADJ[v].filter(o=>o.cls<8),o=l.length===2?l[0]===s?l[1]:l[0]:null;let tx=s.tx,tz=s.tz;if(o){const f=(o.a===v?-1:1)*(s.a===v?1:-1)*(s.a===v?1:1);let ox=o.tx,oz=o.tz;if(ox*tx+oz*tz<0){ox=-ox;oz=-oz}if(ox*s.tx+oz*s.tz>.4){tx+=ox;tz+=oz;const m=Math.hypot(tx,tz);tx/=m;tz/=m}}const c=Math.max(.6,tx*s.tx+tz*s.tz);return[-tz/c,tx/c]};
+/* by the metro Neftçilər the ramps on both sides of the cutting are solid */const filled=(x,z)=>{if(x<7930||x>8060||z<-2900||z>-2700)return false;const q=city.cutS(x,z);return Math.abs(q[1])>15.3};
 const B=SEG.filter(s=>s.br&&s.cls<8);
-for(const s of B){s.na=nrm(s,s.a);s.nb=nrm(s,s.b);s.ca=s.ya-H(s.ax,s.az);s.cb=s.yb-H(s.bx,s.bz);s.em=(s.ca+s.cb)/2<CLR}
+for(const s of B){s.na=nrm(s,s.a);s.nb=nrm(s,s.b);s.ca=s.ya-H(s.ax,s.az);s.cb=s.yb-H(s.bx,s.bz);s.em=(s.ca+s.cb)/2<CLR||filled((s.ax+s.bx)/2,(s.az+s.bz)/2)}
  
-const joins=(s,x,z,y)=>{for(const o of sh.get(x,z)){if(o===s||o.cls>7||o.way===s.way&&Math.abs(o.i-s.i)<2)continue;const t=(x-o.ax)*o.tx+(z-o.az)*o.tz;if(t<-1||t>o.l+1||Math.abs(-(x-o.ax)*o.tz+(z-o.az)*o.tx)>o.w+.15)continue;const yo=o.br?segY(o,x,z):H(x,z);if(Math.abs(yo-y)<1.5)return true}return false};
+const joins=(s,x,z,y)=>{for(const o of sh.get(x,z)){if(o===s||o.cls>7||o.way===s.way&&Math.abs(o.i-s.i)<2)continue;const t=(x-o.ax)*o.tx+(z-o.az)*o.tz;if(t<(filled(x,z)?-6:-1)||t>o.l+1||Math.abs(-(x-o.ax)*o.tz+(z-o.az)*o.tx)>o.w+(filled(x,z)?2.2:.15))continue;const yo=o.br?segY(o,x,z):H(x,z);if(Math.abs(yo-y)<1.5)return true}return false};
  
 const busy=(x,z,y,r)=>{for(const o of sh.get(x,z)){if(o.cls>7)continue;const t=Math.max(0,Math.min(o.l,(x-o.ax)*o.tx+(z-o.az)*o.tz)),d=Math.hypot(o.ax+o.tx*t-x,o.az+o.tz*t-z);if(d<o.w+r&&(o.br?segY(o,x,z):H(x,z))<y-2.4)return true}return false};
 let run=0,lastW=null;const n1=touch?1:2;
@@ -36,7 +37,7 @@ for(const s of B){const c=cell((s.ax+s.bx)/2,(s.az+s.bz)/2),E=(t,o,dy)=>{const n
  if(s.cls<5&&!s.ln){const ln=Math.max(1,Math.round(w*2/3.5)),D=o=>{for(let d=Math.ceil((run-3.2)/9)*9;d<run+s.l;d+=9){const a=Math.max(0,(d-run)/s.l),b=Math.min(1,(d+3.2-run)/s.l);if(b>a)bar(a,b,o,.08)}};if(s.ow)for(let j=1;j<ln;j++)D(-w+j*2*w/ln);else{bar(0,1,-.17,.07);bar(0,1,.17,.07)}}
   
  const m=s.l>5?3:s.l>2.4?2:1;for(const sd of [-1,1])for(let i=0;i<m;i++){const t0=i/m,t1=(i+1)/m,tm=(t0+t1)/2,q=E(tm,sd*(w+.75),0),gy=H(q[0],q[2]),cl=q[1]-gy;if(cl<.35)continue;const e0=(o,d)=>E(t0,sd*o,d),e1=(o,d)=>E(t1,sd*o,d),j=joins(s,q[0],q[2],q[1]);
-  if(j)continue;const em=cl<CLR,ph=.46,D=(run+t0*s.l)/2.4,D1=(run+t1*s.l)/2.4;
+  if(j)continue;const em=cl<CLR||filled(q[0],q[2]),ph=.46,D=(run+t0*s.l)/2.4,D1=(run+t1*s.l)/2.4;
    
   quad(c.C,e0(w-.12,.08),e1(w-.12,.08),e1(w+.02,ph),e0(w+.02,ph),'#d8d5cc');quad(c.C,e0(w+.02,ph),e1(w+.02,ph),e1(w+.5,ph),e0(w+.5,ph),'#d3d0c7');
   quad(c.C,e0(w+.5,ph),e1(w+.5,ph),e1(w+.5,-.28),e0(w+.5,-.28),'#dedcd5');

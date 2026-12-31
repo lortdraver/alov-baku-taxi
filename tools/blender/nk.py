@@ -112,7 +112,7 @@ def word(M,s,a,b,y,h,lay,c,o=.25,t=.5,dep=.14,gap=1):
         def f(Q,V=V,T=T,E=E):
             Q.P+=[(p[0]*h,p[1]*h,dep) for p in V];Q.N+=[(0,0,1)]*len(V);Q.U+=[p for p in V];Q.L+=[lay]*len(V);Q.C+=[c]*len(V)
             for i in T:Q.I+=list(i)
-            if not M.lod:
+            if not M.lod and h>=.6:
                 for r in E:
                     for p,q in zip(r,r[1:]+r[:1]):Q.poly([(p[0]*h,p[1]*h,0),(q[0]*h,q[1]*h,0),(q[0]*h,q[1]*h,dep),(p[0]*h,p[1]*h,dep)],MET,(60,60,62))
         if V:M.put(M.mod(('w',k,h,lay,c),f),a[0]+ux*x+nx*o,y,a[1]+uz*x+nz*o,an)

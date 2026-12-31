@@ -29,7 +29,7 @@ def pack(M):
     for m,a,sc in [(M,A[:nb_],s)]+[(m,a,max(.001,float(np.abs(np.array(m.P)).max())/32700)) for m,a in zip(M.mlist,ma)]:b,h=enc(m,a,sc);B.append(b);hd['m'].append(h)
     ins=np.array([[q[1],q[2],q[3],q[4],q[5],q[6],q[0],a] for q,a in zip(M.inst,ia)],'<f4').reshape(-1,8);hd['i']=len(ins);j=json.dumps(hd,separators=(',',':')).encode();j+=b' '*(-len(j)%4);return hd,struct.pack('<4sI',b'ALOV',len(j))+j+b''.join(B)+ins.tobytes()
 if __name__=='__main__':
-    old=lambda f:json.loads(subprocess.check_output(['git','-C',G,'show','c90229b:public/lm/'+f]));L=old('list.json');far=base64.b64decode(old('far.json')['far']);far=gzip.decompress(far) if far[:2]==b'\x1f\x8b' else far;near={};tot=0;Y=dict(orbita=77.5,lcw=77.6,mcdhouse=80.2,kfcrow=79.2)
+    old=lambda f:json.loads(subprocess.check_output(['git','-C',G,'show','c90229b:public/lm/'+f]));L=old('list.json');far=base64.b64decode(old('far.json')['far']);far=gzip.decompress(far) if far[:2]==b'\x1f\x8b' else far;near={};tot=0;Y=dict(orbita=77.6,lcw=77.9,mcdhouse=78.9,newyorker=80.4,kfcrow=78.6,miamoda=81.4,kontakt=77.0)
     for n in nb.NAMES:
         M=nb.make(n,0);hd,b=pack(M);z=gzip.compress(b,9,mtime=0);near[n]=base64.b64encode(z).decode();tot+=len(z);M1=nb.make(n,1);_,c=pack(M1);far+=b'\0'*(-len(far)%4);at=[len(far),len(c)];far+=c
         L['L'].append(dict(n=n,x=hd['x'],z=hd['z'],lo=hd['lo'],hi=hd['hi'],sol=[[round(v*10) for q in p for v in q] for p in M.sol],f=at,p=13,**({'y':Y[n]} if n in Y else {})));ids=nb.SPEC[n][3] if n in nb.SPEC else [nb.HS[n][1]];L['hid']+=ids
