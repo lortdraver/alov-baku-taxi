@@ -164,24 +164,18 @@ def pbmall(M):
         slab(M,a,b,0,l,y0-.2,y0+.9,-.4,.35,GRC,CRM)
     yR=H+2.75;roof=orient([(a[0],a[2]) for a in A[-1]]+[(76.8,20),(-65.6,20)]);cap(M,roof,yR-.02,GRAN,(206,196,178));cap(M,orient([(-65.6,-109),(77.7,-108),(76.8,41),(-65.6,25)]),y0+.02,GRAN,(200,190,172))
     ring(M,orient([(-65.6,20),(76.8,20),(76.8,40),(-65.6,40)]),y0,yR,GRC,CRM) if False else None
-    def disc(cx,cz,R,y,lay,c,r0=0,k=28):
-        k=12 if M.lod else k
-        for i in range(k):t,u=2*pi*i/k,2*pi*(i+1)/k;M.quad((cx+cos(u)*r0,y,cz+sin(u)*r0),(cx+cos(t)*r0,y,cz+sin(t)*r0),(cx+cos(t)*R,y,cz+sin(t)*R),(cx+cos(u)*R,y,cz+sin(u)*R),lay,c) if r0 else M.poly([(cx,y,cz),(cx+cos(u)*R,y,cz+sin(u)*R),(cx+cos(t)*R,y,cz+sin(t)*R)],lay,c)
     GR=(98,124,62)
-    for cx,cz,R in((-44,56,7.5),(-24,68,8.5),(1,74,9),(30,80,8),(53,78,6.5)):
-        disc(cx,cz,R,yR+.05,ROOF,GR);disc(cx,cz,R*.62,yR+.1,GRAN,(188,160,136),R*.42);disc(cx,cz,1.3,yR+.14,GRAN,(216,208,194))
-        for i in range(3 if M.lod else 9):t=2*pi*i/9+cx;bush(M,cx+cos(t)*R*.82,cz+sin(t)*R*.82,.8,1.0,yR)
-        for i in range(3):t=2*pi*i/3+cz;tree(M,cx+cos(t)*R*.75,cz+sin(t)*R*.75,4.4,1.3,yR)
+    import pc;pc.roofgarden(M,yR)
     # residences: three long houses stepping down to the south, and the spine behind them
     def arm(u0,u1,vs,ns,ph,capk):
         for i in range(len(ns)):
-            v1,v0,n=vs[i],vs[i+1],ns[i];y1=y0+n*fh;prev=ns[i-1] if i else 0
+            v1,v0,n=vs[i],vs[i+1],ns[i];plain_=u0>40 and i==0;y1=y0+n*fh;prev=ns[i-1] if i else 0
             rface(M,(u1,v1),(u1,v0),y0,n,fh,ph+i*2);rface(M,(u0,v0),(u0,v1),y0,n,fh,ph+i*2+3)
             rface(M,(u0,v1),(u1,v1),y0+prev*fh,n-prev,fh,0)
             P=rect((u0+u1)/2,(v0+v1)/2,u1-u0,v1-v0);cap(M,P,y1,GRAN,[(214,202,180),(206,192,168),(150,104,88)][(i*2+ph)%3 if i%3==1 else i%2])
             for s in((u0-.1,u0+.3),(u1-.3,u1+.1)):B(M,s[0],s[1],y1,y1+1.05,v0,v1,GRC,CRM)
             B(M,u0,u1,y1,y1+1.05,v1-.3,v1+.1,GRC,CRM)
-            if i<len(ns)-1 and not M.lod:
+            if i<len(ns)-1 and not M.lod and not plain_:
                 w=u1-u0
                 B(M,u0+1.2,u0+3,y1,y1+.6,v0+2,v1-2,GRAN,(168,160,148));[bush(M,u0+2.1,v0+3+k*2.1,.7,1,y1+.4) for k in range(int((v1-v0-4)/2.1))]
                 x=u0+w*.55;[B(M,x+a,x+a+.14,y1,y1+2.7,v0+b,v0+b+.14,PLAS,(156,122,92)) for a in(0,5) for b in(2.5,6)];[B(M,x-.4,x+5.5,y1+2.7,y1+2.82,v0+2.3+k*.55,v0+2.5+k*.55,PLAS,(156,122,92),'fltbk') for k in range(8)]
@@ -656,10 +650,12 @@ def quoin_side(M,x,z):
     S=Model('t',0,0,M.lod);quoin(S,-.32 if z>-1 else .32,1.35,9.2,0);graft(M,S,x,0,z,pi/2)
 SPEC={'pbmall':(pbmall,RX,RZ,RA,[491,2821]),'pbt1':(pbt1,993,1062,0,[441,485,7176]),'pbt2':(pbt2,1165.7,945.2,0,[8068]),
  'cmall':(cmall,CX,CZ,CA,[7710]),'cplace':(cplace,767,1236,.1,[]),'ccity':(ccity,671.5,1279.5,0,[8422]),'chotel':(chotel,HX,HZ,HA,[]),'oldh':(oldh,769.5,1130,T_(.99,-.13),[])}
+import pc
+SPEC['cpark']=(pc.cpark,850,1310,0,[21752,21833,21834,21835,21836]);SPEC['ppark']=(pc.ppark,890,1115,0,[])
 def make(n,lod):
     f,x,z,a,_=SPEC[n];M=Model(n,x,z,lod);f(M)
     for q in M.sol:
-        if len(q)>4 or abs(area(q))>60:ring(M,offset(q,-.06),-3.6,.06,GRAN,(150,146,140))
+        if n not in('cpark','ppark') and (len(q)>4 or abs(area(q))>60):ring(M,offset(q,-.06),-3.6,.06,GRAN,(150,146,140))
     if a:F=M;M=Model(n,x,z,lod);graft(M,F,0,0,0,a)
     return M
 NAMES=list(SPEC)
