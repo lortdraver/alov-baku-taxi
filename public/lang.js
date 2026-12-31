@@ -737,6 +737,7 @@ Fırtına теперь твоя|Fırtına indi sənindir|The Fırtına is yours 
 Бак полный|Bak doludur|The tank is full
 Денег нет даже на литр|Bir litrə də pul yoxdur|Not enough money for a single litre
 Самокаты|Skuterlər|Scooters
+Кино|Kino|Cinema
 Сойти|Düş|Step off
 * км/ч|* km/saat|* km/h
 На самокат не хватает денег|Skuterə pul çatmır|Not enough money for a scooter
