@@ -1,5 +1,5 @@
 """Where the plants of the modelled places stand: public/lm/leaf.json, for the setting «Кино» (it grows real foliage there)"""
-import json,sys
+import json,sys,math
 import mb,pb,pc
 OUT=[];CUR=[None]
 Y=json.load(open('/home/claude/nbf/y15.json'))
@@ -9,7 +9,7 @@ def wrap(mod,name,kind,pick):
     def g(M,*a,**k):
         if not getattr(M,'lod',0):
             q=pick(*a,**k)
-            if q:OUT.append([CUR[0],kind]+q)
+            if q:OUT.append([M,kind]+q)
         return f(M,*a,**k)
     setattr(mod,name,g)
 def bu(x,z,r,h,y=0,c=(86,112,60)):return[x,y,z,max(r,h*.8),*c]
@@ -24,6 +24,6 @@ for m in(mb,pb,pc):
 if __name__=='__main__':
     o={}
     for n in pb.NAMES:
-        CUR[0]=n;a=len(OUT);M=pb.make(n,0);print(n,len(OUT)-a,flush=True)
+        a=len(OUT);M=pb.make(n,0);A=pb.SPEC[n][3] or 0;c,k=math.cos(A),math.sin(A);new=[[n,q[1],q[2]*c+q[4]*k,q[3],-q[2]*k+q[4]*c]+q[5:] for q in OUT[a:]];print(n,len(OUT)-a,'->',len(new),flush=True);OUT[a:]=new
     for q in OUT:o.setdefault(q[0],[]).append([round(v,2) for v in q[1:]])
     json.dump(o,open('/home/claude/alov-baku-taxi/public/lm/leaf.json','w'),separators=(',',':'))
