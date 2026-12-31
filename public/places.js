@@ -90,7 +90,7 @@ const fold=(F,a,b,c,d,n,cl)=>{for(let i=0;i<n;i++){const t0=i/n,t1=(i+1)/n-.012;
 
 /* ---- Elmlər Akademiyası: three pointed arches of limestone between piers of dark granite ---- */
 {const F=mk(-2920,1092,1.67),W=40,st='#d9c79c',st2='#cbb88c',gr='#4b4742',top=12.6,B=7.2,aw=2.75,sp=5.2,ap=9.4;/* v looks at Hüseyn Cavid avenue */
- F.b(st2,0,-50,W+2,82,0,11.4);for(let k=0;k<13;k++)for(const s of [-1,1])for(const y of [2,6])F.b('#39474d',s*(W/2+1.02),-14-k*6,.12,3.4,y,y+2.8,'g');
+ /* the long hall behind is a model from Blender: tools/blender/places_bl.py, elmhall */
  F.b('#cfc4ae',0,-4,W,9,-.2,.9);for(let i=0;i<5;i++)F.b(i%2?'#bfb49f':'#c9beaa',0,1.6+i*.62,W-(i<1?0:0),.62,-.4,.9-i*.18);
  /* the wall with its arches, cut from a sheet */
  {const s=new T.Shape();s.moveTo(-W/2,.9);s.lineTo(W/2,.9);s.lineTo(W/2,top);s.lineTo(-W/2,top);s.lineTo(-W/2,.9);for(const c of [-B,0,B]){const h=new T.Path();h.moveTo(c-aw,.91);h.lineTo(c-aw,sp);h.quadraticCurveTo(c-aw,sp+2.9,c,ap);h.quadraticCurveTo(c+aw,sp+2.9,c+aw,sp);h.lineTo(c+aw,.91);h.lineTo(c-aw,.91);s.holes.push(h)}const g=new T.ExtrudeGeometry(s,{depth:1,bevelEnabled:false,curveSegments:touch?5:9}),m=new T.Mesh(g,new T.MeshLambertMaterial({color:col(st),side:T.DoubleSide}));m.castShadow=m.receiveShadow=true;F.g.add(m)}

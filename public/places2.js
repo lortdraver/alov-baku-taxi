@@ -11,7 +11,13 @@ const ST=P.st=[[-1256,1712.5,'NİZAMİ GƏNCƏVİ','stand',5.2,5.4,'#6d4038'],[-
 const CL=[[-2179,-4914,54],[-1005,405,48],[-277.5,-859,15],[52,-1005,26],[96,-960,20]];
 const g0=P.gone;P.gone=b=>g0(b)||P.on&&(b.i===5581||b.i===5582||b.i===3645);
 P.clear=(x,z)=>{if(!P.on)return false;for(const c of CL)if(Math.abs(x-c[0])<c[2]&&Math.abs(z-c[1])<c[2]&&Math.hypot(x-c[0],z-c[1])<c[2])return true;return false};P.keep=(x,z,r)=>CL.push([x,z,r]);
-const h0=P.hall;P.hall=(x,z)=>h0(x,z)||P.on&&Math.hypot(x+1565,z-2118.5)<12;const p0=P.prep;P.prep=(X,D)=>{p0(X);if(P.on&&D&&D.statue)D.statue=D.statue.filter(q=>!ST.some(s=>Math.hypot(q[0]/10-s[0],q[1]/10-s[1])<3))};
+/* Metro Ticarət Mərkəzi at Xalqlar Dostluğu is a model from Blender (tools/blender/places_bl.py, metrotm). The name and the spot are real, the size and the front are a guess until there is a picture */
+CL.push([8750,-1362,14],[8743,-1376,11],[8757,-1348,11]);
+P.more=(P.more||[]);P.more.push(C=>{C.mk(8750,-1362,-1.103).solid(0,0,34.4,20.4)});
+const h0=P.hall;P.hall=(x,z)=>h0(x,z)||P.on&&Math.hypot(x+1565,z-2118.5)<12;const p0=P.prep;P.prep=(X,D)=>{p0(X);
+ /* by the metro Nizami the old quarter goes to the Central Park: grass, trees and two walks in place of bare ground. The walks are a guess */
+ if(P.on&&D&&D.L&&X.park){const en=l=>l.flatMap((p,i)=>i?[p[0]*10-l[i-1][0]*10,p[1]*10-l[i-1][1]*10]:[p[0]*10,p[1]*10]);D.L.push([1,en([[-1880,752],[-1768,757],[-1757,815],[-1754,832],[-1775,838],[-1842,851],[-1846,800],[-1862,768]])]);X.park.pa.push([20,en([[-1874,757],[-1822,800],[-1762,828]])],[20,en([[-1770,762],[-1822,800],[-1838,846]])])}
+ if(P.on&&D&&D.statue)D.statue=D.statue.filter(q=>!ST.some(s=>Math.hypot(q[0]/10-s[0],q[1]/10-s[1])<3))};
 P.more=(P.more||[]);
 P.more.push(C=>{const {mk,txt,mix,city,touch,B,T}=C;const {H,near,onRoad,hit,land,cirS}=city,TAU=Math.PI*2,sg=touch?10:18;
  const road=(x,z,f)=>{const n=near(x,z,420,f||(s=>s.cls<7&&!s.br&&s.l>6));return n&&n.o},poly=i=>{const q=B[i]&&B[i][2];if(!q)return null;let x=q[0]/10,z=q[1]/10;const o=[[x,z]];for(let k=2;k<q.length;k+=2){x+=q[k]/10;z+=q[k+1]/10;o.push([x,z])}return o};

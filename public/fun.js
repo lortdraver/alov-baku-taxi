@@ -6,7 +6,7 @@ const mesh=(g,m=mat)=>{const o=new T.Mesh(g,m);o.castShadow=o.receiveShadow=true
  
 const man=(k,mode,x,z,h,par=S,kid)=>{const t=(kid?PPL.kids:PPL.types)[k%(kid?PPL.kids.length:NP)],m=new T.InstancedMesh(t.g,t.mat[mode],1);m.setMatrixAt(0,I);m.setColorAt(0,W1);m.customDepthMaterial=t.dep[mode];m.castShadow=true;m.frustumCulled=false;m.position.set(x,par===S?gy(x,z):0,z);m.rotation.y=h;par.add(m);m.ty=t;return m};
 const mode=(m,k)=>{m.material=m.ty.mat[k];m.customDepthMaterial=m.ty.dep[k]};
-const gy=(x,z)=>H(x,z)+Math.max(city.step(x,z)||0,city.lift(x,z)||0),D=(a,b)=>Math.hypot(a.x-b.px,a.z-b.pz),F=1,OLD=[5,8,9,10].filter(i=>i<NP),MEN=[6,7,11,12,13].filter(i=>i<NP),WOM=[0,1,2,3,4];
+const gy=(x,z)=>H(x,z)+Math.max(city.step(x,z)||0,city.lift(x,z)||0),D=(a,b)=>Math.hypot(a.x-b.px,a.z-b.pz),F=1,OLD=[5,8,9,10].filter(i=>i<NP),/* a phone loads only the first six people: the list of men came out empty and the tea houses broke the game */MEN=NP>6?[6,7,11,12,13].filter(i=>i<NP):[NP-1],WOM=[0,1,2,3,4].filter(i=>i<NP);
 const say=(o,l,t=3.4,h)=>LIFE.say(o,l,t,h);
  
 const seatAt=(x,z,h,y,cam,out)=>{hero.h=h;hero.v=0;LIFE.seatSet({x,z,n:{y,h:h-Math.PI/2},out});LIFE.film.run({hold:true,cam})};

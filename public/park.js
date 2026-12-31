@@ -1,6 +1,6 @@
  
 const buildPark=(T,o)=>{
-const {D,H,HF,merge,bx,cy,color,col,vm,plainM,canvas,cirS,segS,boxS,push,bin,hit,land,onRoad,touch,g0,inPoly,AR,sky}=o,V=(x,y,z)=>new T.Vector3(x,y,z),mix=(a,b,t)=>a+(b-a)*t;
+const {D,H,HF,merge,bx,cy,color,col,vm,plainM,canvas,cirS,segS,boxS,push,bin,hit,land,onRoad,touch,g0,inPoly,inHouse,AR,sky}=o,V=(x,y,z)=>new T.Vector3(x,y,z),mix=(a,b,t)=>a+(b-a)*t;
 const dec=p=>{let x=p[0],z=p[1];const r=[[x/10,z/10]];for(let i=2;i<p.length;i+=2){x+=p[i];z+=p[i+1];r.push([x/10,z/10])}return r};
  
 const S1='#e23b34',S2='#f4b92c',S3='#2c6fb7',S4='#3f9a4f',ST='#9aa1a5',tube=(x0,y0,z0,x1,y1,z1,r)=>{const a=V(x0,y0,z0),b=V(x1,y1,z1),d=b.clone().sub(a),g=new T.CylinderGeometry(r,r,d.length(),6);g.applyMatrix4(new T.Matrix4().makeRotationFromQuaternion(new T.Quaternion().setFromUnitVectors(V(0,1,0),d.normalize())));g.translate((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);return g};
@@ -53,7 +53,7 @@ const chunk=(k,c)=>{const out={goal:[],hoop:[],net:[],mast:[],fen:[],play:[],lam
   if(!pv)for(let i=0;i<n;i++){if(inPit(...f((i+.5)/n,0),0))continue;c.q4(c.PV,f(i/n,-s.w),f(i/n,s.w),f((i+1)/n,s.w),f((i+1)/n,-s.w),.06)}
   if(s.l>7&&s.w>1)for(let d=4+rnd()*5;d<s.l-2;d+=17){const sd=rnd()<.5?-1:1,u=rnd(),p=[s.ax+s.tx*d-s.tz*sd*(s.w+.55),s.az+s.tz*d+s.tx*sd*(s.w+.55)];if(!land(...p)||hit(...p,.5)||onRoad(p[0],p[1],1)||onWalk(p[0],p[1],.2)||inPit(p[0],p[1],1))continue;if(u<.5&&!pv){out.lamp.push([...p,0,1]);cirS(...p,.12)}else if(u<.95){const h=Math.atan2(s.tz*0+s.tx*-sd*-1*0-(-s.tz*-sd),1)*0+Math.atan2(-s.tz,s.tx)+(sd>0?Math.PI:0);out.bench.push([...p,h,1]);cirS(...p,.5);if(rnd()<.35)out.sit.push([p[0]+s.tz*sd*1.1,p[1]-s.tx*sd*1.1,rnd()*6,.98])}
    if(rnd()<.45)out.walk.push([s.ax+s.tx*d,s.az+s.tz*d,Math.atan2(-s.tz,s.tx),.95+rnd()*.07])}}
- for(const p of cca.get(k)||[])if(!hit(p[0],p[1],1.3)&&!onRoad(p[0],p[1],1.2)&&land(p[0],p[1])){out.car.push(p);boxS(p[0],p[1],2.05,.82,p[2])}
+ for(const p of cca.get(k)||[])if(!hit(p[0],p[1],1.3)&&!onRoad(p[0],p[1],1.2)&&land(p[0],p[1])&&!inPit(p[0],p[1],1)&&!PLACES.clear(p[0],p[1])&&!inHouse(p[0],p[1])){out.car.push(p);boxS(p[0],p[1],2.05,.82,p[2])}
  return out};
  
 const bowl=(cx,cz,an,O)=>{const y=H(cx,cz),c=Math.cos(an),s=Math.sin(an),N=O.n,P=[],Nn=[],C=[],I=[],W=(u,v)=>[cx+u*c+v*s,cz-u*s+v*c];
