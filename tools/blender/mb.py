@@ -425,10 +425,10 @@ def noy8(M):
     B(M,-R*.8,R*.8,-2,1.05,-L/2-.4,-L/2+.3,CONC,(196,196,192),'fltk');solid(M,-R,R,-L/2-.4,L/2-6);G_(M,-R+.2,R-.2,0,4.6,L/2-6,23,8,2,(190,196,200))
     M.quad((-R,.06,L/2+.4),(R,.06,L/2+.4),(R,.06,L/2-6),(-R,.06,L/2-6),GRAN,(150,150,150));word1(M,'8 NOYABR',.7,3.55,L/2-5.95,.5,(255,255,255));mm(M,-2.6,3.8,L/2-5.95,.6);pylon(M,R+2.2,L/2+1.5,4.8)
     # lift canopy and the balls along the street (street runs to the right-back)
-    for x,z,r in NB:
+    for (x,z,r),dy in zip(NB,(-1.7,-3.1,-4.6)):  # each ball stands on its own ground: the street runs downhill
         k=10 if lod else 20;K=[(0,.96),(.12,1),(.4,.93),(.7,.72),(.9,.42),(1,.04)]
-        top=lambda u,v:(x+cos(2*pi*u)*r*sin(max(.02,pi*.62*v)),.25+r*.62+r*cos(pi*.62*v),z+sin(2*pi*u)*r*sin(max(.02,pi*.62*v)));surf(M,top,lin(0,1,k),lin(0,1,5 if lod else 9),ALU,(240,240,236),lambda u,v,p:(u*6,v*3))
-        rcol(M,(x,z),-.5,.35,r*1.08,CONC,(170,170,166),k);M.sol.append(rect(x,z,r*1.7,r*1.7))
+        top=lambda u,v:(x+cos(2*pi*u)*r*sin(max(.02,pi*.62*v)),dy+.2+r*.368+r*cos(pi*.62*v),z+sin(2*pi*u)*r*sin(max(.02,pi*.62*v)));surf(M,top,lin(0,1,k),lin(0,1,5 if lod else 9),ALU,(240,240,236),lambda u,v,p:(u*6,v*3))
+        rcol(M,(x,z),dy-1,dy+.35,r*1.08,CONC,(170,170,166),k);M.sol.append(rect(x,z,r*1.7,r*1.7))
 def _nb():
     a=atan2(-.58,.81);o=(-2550.5,-1957.8);R=[]
     for x,z,r in((-2538.4,-1936,2.9),(-2524,-1925,2.7),(-2504,-1911,2.9)):dx,dz=x-o[0],z-o[1];R.append((dx*cos(a)-dz*sin(a),dx*sin(a)+dz*cos(a),r))
@@ -572,7 +572,7 @@ def asan6(M):
     # facets of the front: x at foot, x at top, lean out at foot and top
     X=[(-27,-27,0,2.4),(-19.5,-17,1.8,0),(-12,-13.5,0,2.2),(-5,-3,1.6,.2)];Y1=[H+1.6,H+.2,H+2.2,H+.6]
     def facet(i,j,s=.4):
-        a,b=X[i],X[j];p,q,r,t=(a[0]+s,-2,z+a[2]),(b[0]-s,-2,z+b[2]),(b[1]-s,Y1[j],z+b[3]),(a[1]+s,Y1[i],z+a[3]);n=1 if lod else 5;m=1 if lod else 4;v=lambda u,w:tuple((p[k]*(1-u)+q[k]*u)*(1-w)+(t[k]*(1-u)+r[k]*u)*w for k in range(3))
+        a,b=X[i],X[j];p,q,r,t=(a[0]+s,-5,z+a[2]),(b[0]-s,-5,z+b[2]),(b[1]-s,Y1[j],z+b[3]),(a[1]+s,Y1[i],z+a[3]);n=1 if lod else 5;m=1 if lod else 4;v=lambda u,w:tuple((p[k]*(1-u)+q[k]*u)*(1-w)+(t[k]*(1-u)+r[k]*u)*w for k in range(3))
         for c in range(n):
             for d in range(m):e=.02 if not lod else 0;M.quad(v(c/n+e*.5,d/m+e*.4),v((c+1)/n-e*.5,d/m+e*.4),v((c+1)/n-e*.5,(d+1)/m-e*.4),v(c/n+e*.5,(d+1)/m-e*.4),PLAS,WH if (i+c)%2 else (232,235,237))
         q0=lambda k:(k[0],k[1],k[2]-.12);M.quad(q0(p),q0(q),q0(r),q0(t),MET,(150,154,158));M.quad((p[0]-s*2,p[1],z-.2),p,t,(t[0]-s*2,t[1],z-.2),24,(120,130,140));M.quad(q,(q[0]+s*2,q[1],z-.2),(r[0]+s*2,r[1],z-.2),r,24,(120,130,140))
@@ -584,14 +584,14 @@ def asan6(M):
     cx,rz=11,7.4;rx=14.5;n=12 if lod else 34;A=[(cx-cos(pi*k/n)*rx,z-1+sin(pi*k/n)*rz) for k in range(n+1)]
     for k,(a,b) in enumerate(zip(A,A[1:])):
         for f in range(3):y=.2+f*4.1;M.quad((a[0],y,a[1]),(b[0],y,b[1]),(b[0],y+3.5,b[1]),(a[0],y+3.5,a[1]),20,(214,230,238),[(k,f*2),(k+1,f*2),(k+1,f*2+2),(k,f*2+2)]);M.quad((a[0],y+3.5,a[1]),(b[0],y+3.5,b[1]),(b[0],y+4.1,b[1]),(a[0],y+4.1,a[1]),PLAS,WH)
-        M.quad((a[0],-2,a[1]),(b[0],-2,b[1]),(b[0],.2,b[1]),(a[0],.2,a[1]),GRAN,(140,140,140))
+        M.quad((a[0],-5,a[1]),(b[0],-5,b[1]),(b[0],.2,b[1]),(a[0],.2,a[1]),GRAN,(140,140,140))
         o=lambda p,s:(cx+(p[0]-cx)*s,z-1+(p[1]-z+1)*s);p,q=o(a,1.13),o(b,1.13);M.quad((p[0],H-.1,p[1]),(q[0],H-.1,q[1]),(q[0],H+1.1,q[1]),(p[0],H+1.1,p[1]),ALU,WH);M.quad((a[0],H-.1,a[1]),(b[0],H-.1,b[1]),(q[0],H-.1,q[1]),(p[0],H-.1,p[1]),ALU,G2);M.quad((p[0],H+1.1,p[1]),(q[0],H+1.1,q[1]),(b[0],H+1.1,z-4),(a[0],H+1.1,z-4),ROOF,(206,208,208))
         if not lod and k%2==0 and 1<k<n-1:
             p,q=o(a,1.0),o(a,1.1);d=.05;M.quad((p[0]-d,.2,p[1]),(q[0]-d,.2,q[1]),(q[0]-d,H-.1,q[1]),(p[0]-d,H-.1,p[1]),ALU,WH);M.quad((q[0]+d,.2,q[1]),(p[0]+d,.2,p[1]),(p[0]+d,H-.1,p[1]),(q[0]+d,H-.1,q[1]),ALU,WH);M.quad((q[0]-d,.2,q[1]),(q[0]+d,.2,q[1]),(q[0]+d,H-.1,q[1]),(q[0]-d,H-.1,q[1]),ALU,WH)
     for i,a,b,l,an in edges(P):
         if a[1]==z and b[1]==z:continue
         for f in range(3):y=f*H/3;row(M,a,b,y,4.6,lambda k,n:bay(M,4.6,H/3,3.6,.9,2.2,PLAS,WH,0,(70,74,80),0,(.5,),(),22))
-        plain(M,a,b,-3,3.02,GRAN,(140,140,140))
+        plain(M,a,b,-7,7.02,GRAN,(140,140,140))
     cap(M,P,H,ROOF,(200,202,202));mould(M,P,[(0,H-.05),(.2,H),(.2,H+.8),(-.3,H+.8),(-.3,H)],PLAS,WH)
     x=cx;doors(M,x-2.8,x+2.8,2.9,z+rz-1.02+.1,4,23,(200,204,208),.2);B(M,x-4.6,x+4.6,3.3,3.6,z+rz-2,z+rz+2.2,ALU,WH,'fltbk');asan(M,x,3.95,z+rz+.1,.75,(255,255,255));B(M,x-5,x+5,3.7,5.0,z+rz-.4,z+rz+.08,ALU,(28,130,196),'fltk')
     pave(M,-W/2,W/2,z,z+13,.12,GRC,(206,204,198));steps(M,x-5,x+5,z+rz-1,.2,1,.6)
