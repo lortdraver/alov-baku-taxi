@@ -736,6 +736,20 @@ Fırtına теперь твоя|Fırtına indi sənindir|The Fırtına is yours 
 Деньги кончились: *|Pul bitdi: *|Out of money: *
 Бак полный|Bak doludur|The tank is full
 Денег нет даже на литр|Bir litrə də pul yoxdur|Not enough money for a single litre
+Самокаты|Skuterlər|Scooters
+Кино|Kino|Cinema
+Сойти|Düş|Step off
+* км/ч|* km/saat|* km/h
+На самокат не хватает денег|Skuterə pul çatmır|Not enough money for a scooter
+*: старт *, минута *. W едет, S тормозит|*: start *, dəqiqə *. W sürür, S əyləc|*: start *, minute *. W to go, S to brake
+*: старт *, минута *|*: start *, dəqiqə *|*: start *, minute *
+Взять *, * и * за минуту|* götür, * və dəqiqəsi *|Take *, * and * a minute
+Сдать на парковку, *|Dayanacağa qaytar, *|Return to the parking, *
+Оставить самокат, *|Skuteri burax, *|Leave the scooter, *
+Самокат на парковке, * вернули. Поездка: *|Skuter dayanacaqda, * qaytarıldı. Gediş: *|Scooter parked, * returned. Ride: *
+Самокат оставлен. Поездка: *|Skuter buraxıldı. Gediş: *|Scooter left. Ride: *
+Упал с самоката. Поездка: *|Skuterdən yıxıldın. Gediş: *|Fell off the scooter. Ride: *
+Деньги кончились. Поездка: *|Pul qurtardı. Gediş: *|Out of money. Ride: *
 Залить канистру, 10 л|Kanistri boşalt, 10 l|Pour in the canister, 10 l
 Плюс 10 литров. Поехали|Üstəgəl 10 litr. Getdik|Plus 10 litres. Let's go
 Зайти в магазин *|Mağazaya gir: *|Go into the shop: *
