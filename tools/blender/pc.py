@@ -281,7 +281,7 @@ def cpark(M):
     for a,b in zip(fl,fl[1:]):L.append(L[-1]+hypot(b[0]-a[0],b[1]-a[1]))
     dn=74;fe=min(range(n),key=lambda i:hypot(fl[i][0]-958.8,fl[i][1]-1239.7))
     def yd(i):
-        t=min(1,max(0,(L[i]-(L[fe]-dn))/dn));t=t*t*(3-2*t);return top+(hy(*fl[i])+.12-top)*t
+        t=min(1,max(0,(L[i]-(L[fe]-dn))/dn));t=t*t*(3-2*t);y=top+(hy(*fl[i])+.12-top)*t;t=min(1,max(0,1-L[i]/dn));t=t*t*(3-2*t);return y+(hy(*fl[i])+.12-y)*t   # down to the ground at both ends
     Y=[yd(i) for i in range(n)];W_=6.9;TL,TR=sides(fl,W_);IL,IR=sides(fl,W_-1.5);UL,UR=sides(fl,2.6);PC=(196,194,190)
     for i in range(n-1):
         y0,y1=Y[i],Y[i+1];v=lambda P,k,d:S.v(P[k][0],Y[k]+d,P[k][1]);M.quad(v(IL,i,0),v(IL,i+1,0),v(IR,i+1,0),v(IR,i,0),GRAN,(104,104,106))
@@ -313,6 +313,12 @@ def cpark(M):
         for P,sg in((TL,1),(TR,-1)):q=(S.v(P[i][0],hy(*fl[i])-1.5,P[i][1]),S.v(P[i+1][0],hy(*fl[i+1])-1.5,P[i+1][1]),S.v(P[i+1][0],Y[i+1]-.7,P[i+1][1]),S.v(P[i][0],Y[i]-.7,P[i][1]));M.quad(*(q if sg>0 else q[::-1]),GRC,(182,180,176))
     a,b=TL[k0],TR[k0];both(M,[S.v(a[0],hy(*fl[k0])-1,a[1]),S.v(b[0],hy(*fl[k0])-1,b[1]),S.v(b[0],Y[k0]-.7,b[1]),S.v(a[0],Y[k0]-.7,a[1])],GRC,(174,172,168))
     k1=next(i for i in range(k0,n) if Y[i]-hy(*fl[i])<.4);q=TL[k0:k1:2]+[TL[k1]]+[TR[k1]]+TR[k0:k1:2][::-1];M.sol.append(orient(S.p(q)))
+    # the same at the other end, by the hotel
+    j0=next(i for i in range(n) if Y[i]-1.7-hy(*fl[i])>=2.6)
+    for i in range(j0):
+        for P,sg in((TL,1),(TR,-1)):q=(S.v(P[i][0],hy(*fl[i])-1.5,P[i][1]),S.v(P[i+1][0],hy(*fl[i+1])-1.5,P[i+1][1]),S.v(P[i+1][0],Y[i+1]-.7,P[i+1][1]),S.v(P[i][0],Y[i]-.7,P[i][1]));M.quad(*(q if sg>0 else q[::-1]),GRC,(182,180,176))
+    a,b=TL[j0],TR[j0];both(M,[S.v(a[0],hy(*fl[j0])-1,a[1]),S.v(b[0],hy(*fl[j0])-1,b[1]),S.v(b[0],Y[j0]-.7,b[1]),S.v(a[0],Y[j0]-.7,a[1])],GRC,(174,172,168))
+    j1=max(i for i in range(j0+1) if Y[i]-hy(*fl[i])<.4);q=TL[j1:j0:2]+[TL[j0]]+[TR[j0]]+TR[j1:j0:2][::-1];M.sol.append(orient(S.p(q)))
     # ================= east side: round wells of the car park, lawns, striped walk
     for x,y,R_ in((995,162,8.0),(930,397,10.8)):
         X,Z=Bp(x,y);g=hy(X,Z);k=18 if lod else 36;c_=lambda r_:[(X-S.x+cos(-2*pi*i/k)*r_,Z-S.z+sin(-2*pi*i/k)*r_) for i in range(k)]
