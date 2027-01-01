@@ -23,7 +23,7 @@ for m in(mb,pb,pc):
     wrap(m,'clump',0,cl) if 'clump' in m.__dict__ else 0
 if __name__=='__main__':
     o={}
-    for n in pb.NAMES:
-        a=len(OUT);M=pb.make(n,0);A=pb.SPEC[n][3] or 0;c,k=math.cos(A),math.sin(A);new=[[n,q[1],q[2]*c+q[4]*k,q[3],-q[2]*k+q[4]*c]+q[5:] for q in OUT[a:]];print(n,len(OUT)-a,'->',len(new),flush=True);OUT[a:]=new
+    for mod,n in [(pb,n) for n in pb.NAMES]+[(mb,n) for n in mb.NAMES]:
+        a=len(OUT);M=mod.make(n,0);A=mod.SPEC[n][3] or 0;c,k=math.cos(A),math.sin(A);new=[[n,q[1],q[2]*c+q[4]*k,q[3],-q[2]*k+q[4]*c]+q[5:] for q in OUT[a:]];print(n,len(OUT)-a,'->',len(new),flush=True);OUT[a:]=new
     for q in OUT:o.setdefault(q[0],[]).append([round(v,2) for v in q[1:]])
     json.dump(o,open('/home/claude/alov-baku-taxi/public/lm/leaf.json','w'),separators=(',',':'))
